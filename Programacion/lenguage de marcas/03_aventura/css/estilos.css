@@ -1,0 +1,16 @@
+body {
+  font-family: Arial;
+  background-color: white;
+  color: black;
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+a:hover {
+  color: red;
+}
+
+button:hover {
+  background-color: yellow;
+}

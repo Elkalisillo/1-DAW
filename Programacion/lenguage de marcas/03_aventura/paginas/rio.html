@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El río marrón - La Isla del Cuervo</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/script.js"></script>
+</head>
+
+<body>
+
+  <p><a href="../index.html">Volver a empezar</a></p>
+
+  <h1>El río marrón</h1>
+
+  <img src="../imagenes/rio.svg" alt="Río en la selva con un tronco y un cocodrilo en la orilla" width="800" height="400">
+
+  <p>Llegas a un río ancho de aguas marrones. En la otra orilla, entre los árboles, asoman unas piedras talladas: parecen las ruinas de un edificio muy antiguo. Tienes que llegar hasta allí.</p>
+  <p>Un tronco largo está atravesado en el centro de la corriente, y en la orilla hay otro «tronco», un poco más pequeño, que te parece que acaba de parpadear. Río abajo, la selva se abre y se ve la boca de una gruta.</p>
+
+  <h2>¿Cómo cruzas?</h2>
+  <select id="lista">
+    <option value="">Elige una opción...</option>
+    <option value="final_cocodrilo.html">Nadando, es lo más rápido</option>
+    <option value="puente.html">Saltando por encima del tronco central</option>
+    <option value="cueva.html">Sin cruzar: bajando por la orilla hasta la gruta</option>
+  </select>
+  <button type="button" onclick="elegirLista()">Decidir</button>
+  <p id="mensaje"></p>
+
+</body>
+
+</html>

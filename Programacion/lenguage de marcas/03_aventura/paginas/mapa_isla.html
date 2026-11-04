@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El mapa de la Isla del Cuervo - La Isla del Cuervo</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+  <p><a href="../index.html">Volver a empezar</a></p>
+
+  <h1>El mapa de la Isla del Cuervo</h1>
+
+  <p>El mapa muestra cuatro zonas. La tinta ya casi no se ve, pero alguien escribió una nota en el margen: «El oro duerme bajo tierra. Hay más de un camino para llegar a él». Pasa el ratón por el mapa y haz clic en el lugar al que quieres ir.</p>
+
+  <img id="mapa" src="../imagenes/mapa.svg" alt="Mapa de la isla con la selva, el volcán, la cueva y el campamento"
+       width="800" height="400" usemap="#mapa-isla">
+
+  <map name="mapa-isla">
+    <area shape="poly" coords="150,130,340,100,390,230,290,310,130,270" href="selva.html" alt="La Selva" title="La Selva"
+          onmouseover="mapa.src='../imagenes/mapa_selva.svg'" onmouseout="mapa.src='../imagenes/mapa.svg'">
+    <area shape="circle" coords="530,130,82" href="volcan.html" alt="El Volcán" title="El Volcán"
+          onmouseover="mapa.src='../imagenes/mapa_volcan.svg'" onmouseout="mapa.src='../imagenes/mapa.svg'">
+    <area shape="rect" coords="430,230,590,340" href="cueva.html" alt="La Cueva" title="La Cueva"
+          onmouseover="mapa.src='../imagenes/mapa_cueva.svg'" onmouseout="mapa.src='../imagenes/mapa.svg'">
+    <area shape="circle" coords="680,280,66" href="campamento.html" alt="El Campamento" title="El Campamento"
+          onmouseover="mapa.src='../imagenes/mapa_campamento.svg'" onmouseout="mapa.src='../imagenes/mapa.svg'">
+  </map>
+
+  <ul>
+    <li><a href="playa.html">Volver a la playa</a></li>
+  </ul>
+
+</body>
+
+</html>

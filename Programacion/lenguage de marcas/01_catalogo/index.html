@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de instrumentos musicales</title>
+</head>
+
+<body>
+
+  <h1>Catálogo de instrumentos musicales</h1>
+  <p>
+    Bienvenido a nuestro catálogo. Aquí encontrarás doce instrumentos musicales
+    repartidos en cuatro páginas: cuerda, viento, percusión y teclados. Puedes
+    entrar desde los enlaces, desde las imágenes o desde el mapa.
+  </p>
+
+  <h2>Mapa del catálogo</h2>
+  <p>Haz clic en una zona de la imagen para ir a esa página.</p>
+  <img src="imagenes/mapa.png"
+       alt="Mapa con cuatro zonas: cuerda, viento, percusión y teclados"
+       width="800" height="500"
+       usemap="#mapa-catalogo">
+
+  <map name="mapa-catalogo">
+    <area shape="rect" coords="40,40,360,210" href="paginas/cuerda.html" alt="Ir a instrumentos de cuerda">
+    <area shape="poly" coords="440,125,760,40,760,210" href="paginas/viento.html" alt="Ir a instrumentos de viento">
+    <area shape="circle" coords="200,370,110" href="paginas/percusion.html" alt="Ir a instrumentos de percusión">
+    <area shape="rect" coords="440,290,760,460" href="paginas/teclados.html" alt="Ir a instrumentos de teclado">
+  </map>
+
+  <h2><a href="paginas/cuerda.html">Instrumentos de cuerda</a></h2>
+  <a href="paginas/cuerda.html"><img src="imagenes/guitarra.png" alt="Ir a la página de instrumentos de cuerda" width="150" height="150"></a>
+  <p>
+    <a href="paginas/cuerda.html#guitarra">Guitarra clásica española</a><br>
+    <a href="paginas/cuerda.html#violin">Violín de estudio</a><br>
+    <a href="paginas/cuerda.html#bajo">Bajo eléctrico rojo</a>
+  </p>
+
+  <h2><a href="paginas/viento.html">Instrumentos de viento</a></h2>
+  <a href="paginas/viento.html"><img src="imagenes/flauta.png" alt="Ir a la página de instrumentos de viento" width="150" height="150"></a>
+  <p>
+    <a href="paginas/viento.html#flauta">Flauta travesera plateada</a><br>
+    <a href="paginas/viento.html#saxofon">Saxofón alto dorado</a><br>
+    <a href="paginas/viento.html#trompeta">Trompeta de latón</a>
+  </p>
+
+  <h2><a href="paginas/percusion.html">Instrumentos de percusión</a></h2>
+  <a href="paginas/percusion.html"><img src="imagenes/bateria.png" alt="Ir a la página de instrumentos de percusión" width="150" height="150"></a>
+  <p>
+    <a href="paginas/percusion.html#bateria">Batería acústica completa</a><br>
+    <a href="paginas/percusion.html#cajon">Cajón flamenco</a><br>
+    <a href="paginas/percusion.html#bongos">Bongós de madera</a>
+  </p>
+
+  <h2><a href="paginas/teclados.html">Instrumentos de teclado</a></h2>
+  <a href="paginas/teclados.html"><img src="imagenes/piano.png" alt="Ir a la página de instrumentos de teclado" width="150" height="150"></a>
+  <p>
+    <a href="paginas/teclados.html#piano">Piano vertical negro</a><br>
+    <a href="paginas/teclados.html#sintetizador">Sintetizador clásico</a><br>
+    <a href="paginas/teclados.html#acordeon">Acordeón rojo</a>
+  </p>
+
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El templo de las tres puertas - La Isla del Cuervo</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+  <p><a href="../index.html">Volver a empezar</a></p>
+
+  <h1>El templo de las tres puertas</h1>
+
+  <p>Es un templo construido con enormes bloques de piedra, medio devorado por las raíces. La fachada tiene tres puertas y, encima de cada una, un símbolo grabado en oro: una moneda, un espejo y dos serpientes.</p>
+  <p>Sobre la puerta del centro hay una frase tallada: «Solo quien se mira a sí mismo encuentra el camino». Pasa el ratón por las puertas y haz clic en la que quieras abrir.</p>
+
+  <img id="fachada" src="../imagenes/templo.svg" alt="Fachada de un templo con tres puertas"
+       width="800" height="400" usemap="#mapa-templo">
+
+  <map name="mapa-templo">
+    <area shape="rect" coords="130,190,250,360" href="sala_oro.html" alt="Puerta de la moneda" title="Puerta de la moneda"
+          onmouseover="fachada.src='../imagenes/templo_izquierda.svg'" onmouseout="fachada.src='../imagenes/templo.svg'">
+    <area shape="rect" coords="340,190,460,360" href="sala_espejos.html" alt="Puerta del espejo" title="Puerta del espejo"
+          onmouseover="fachada.src='../imagenes/templo_centro.svg'" onmouseout="fachada.src='../imagenes/templo.svg'">
+    <area shape="rect" coords="550,190,670,360" href="sala_serpientes.html" alt="Puerta de las serpientes" title="Puerta de las serpientes"
+          onmouseover="fachada.src='../imagenes/templo_derecha.svg'" onmouseout="fachada.src='../imagenes/templo.svg'">
+  </map>
+
+  <ul>
+    <li><a href="selva.html">Salir del templo y volver a la selva</a></li>
+  </ul>
+
+</body>
+
+</html>

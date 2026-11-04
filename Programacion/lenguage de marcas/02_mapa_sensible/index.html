@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa sensible del sistema solar</title>
+</head>
+
+<body>
+
+  <h1>Mapa sensible del sistema solar</h1>
+  <p>
+    Haz clic en el Sol o en uno de los planetas gigantes para leer su información.
+    Después puedes dejar tu valoración en el formulario.
+  </p>
+
+  <img id="mapa" src="imagenes/sistema_solar.jpg"
+       alt="El Sol y los planetas del sistema solar en fila"
+       width="1010" height="330"
+       usemap="#mapa-sistema-solar">
+
+  <map name="mapa-sistema-solar">
+    <area shape="rect" coords="0,0,42,330"
+          href="javascript:mostrarZona('sol', 'El Sol')" alt="El Sol" title="El Sol"
+          onmouseover="mapa.src='imagenes/sol.jpg'" onmouseout="mapa.src='imagenes/sistema_solar.jpg'">
+
+    <area shape="circle" coords="379,165,106"
+          href="javascript:mostrarZona('jupiter', 'Júpiter')" alt="Júpiter" title="Júpiter"
+          onmouseover="mapa.src='imagenes/jupiter.jpg'" onmouseout="mapa.src='imagenes/sistema_solar.jpg'">
+
+    <area shape="poly"
+          coords="474,312,490,270,528,225,526,150,560,100,610,76,650,78,742,14,754,24,736,70,700,130,698,190,650,240,590,252,540,290,490,322"
+          href="javascript:mostrarZona('saturno', 'Saturno')" alt="Saturno" title="Saturno"
+          onmouseover="mapa.src='imagenes/saturno.jpg'" onmouseout="mapa.src='imagenes/sistema_solar.jpg'">
+
+    <area shape="circle" coords="784,164,41"
+          href="javascript:mostrarZona('urano', 'Urano')" alt="Urano" title="Urano"
+          onmouseover="mapa.src='imagenes/urano.jpg'" onmouseout="mapa.src='imagenes/sistema_solar.jpg'">
+
+    <area shape="circle" coords="896,164,39"
+          href="javascript:mostrarZona('neptuno', 'Neptuno')" alt="Neptuno" title="Neptuno"
+          onmouseover="mapa.src='imagenes/neptuno.jpg'" onmouseout="mapa.src='imagenes/sistema_solar.jpg'">
+  </map>
+
+  <h2>Tu valoración</h2>
+  <form>
+    <label for="zona">Zona:</label>
+    <input type="text" id="zona" readonly>
+    <label for="texto">Valoración:</label>
+    <input type="text" id="texto">
+    <button type="button" onclick="mostrarValoracion()">Mostrar valoración</button>
+  </form>
+
+  <div id="valoracion"></div>
+
+  <!-- Índice: es el mismo para todas las zonas -->
+  <div id="indice" hidden>
+    <h2>Índice</h2>
+    <a href="#seccion1">Descripción</a> |
+    <a href="#seccion2">Datos</a> |
+    <a href="#seccion3">Curiosidades</a>
+  </div>
+
+  <!-- Aquí se muestra la información de la zona seleccionada -->
+  <div id="informacion" hidden>
+    <h2 id="titulo"></h2>
+    <h3 id="seccion1">Descripción</h3>
+    <div id="texto1"></div>
+    <h3 id="seccion2">Datos</h3>
+    <div id="texto2"></div>
+    <h3 id="seccion3">Curiosidades</h3>
+    <div id="texto3"></div>
+  </div>
+
+  <!-- Textos de cada zona, ocultos hasta que se seleccionan -->
+  <div hidden>
+
+    <!-- El Sol -->
+    <div id="sol1">
+      <p>
+        El Sol es la estrella que está en el centro del sistema solar. Es una enorme
+        esfera de gas formada sobre todo por hidrógeno y helio, y su gravedad es la que
+        mantiene a todos los planetas girando a su alrededor. Reúne más del 99 % de toda
+        la masa del sistema solar.
+      </p>
+    </div>
+    <div id="sol2">
+      <p>
+        Tiene un diámetro de unos 1,39 millones de kilómetros y una edad aproximada de
+        4.600 millones de años. Su superficie está a unos 5.500 °C y su núcleo llega a
+        unos 15 millones de grados. Estas son sus capas, de dentro hacia fuera:
+      </p>
+      <ol>
+        <li>Núcleo</li>
+        <li>Zona radiativa</li>
+        <li>Zona convectiva</li>
+        <li>Fotosfera</li>
+        <li>Cromosfera</li>
+        <li>Corona</li>
+      </ol>
+    </div>
+    <div id="sol3">
+      <p>
+        La luz del Sol tarda algo más de ocho minutos en llegar a la Tierra, así que
+        siempre lo vemos como era hace ocho minutos. Dentro de unos 5.000 millones de
+        años se convertirá en una gigante roja y mucho más tarde en una enana blanca.
+      </p>
+    </div>
+
+    <!-- Júpiter -->
+    <div id="jupiter1">
+      <p>
+        Júpiter es el planeta más grande del sistema solar y el quinto en distancia al
+        Sol. Es un gigante gaseoso formado principalmente por hidrógeno y helio, por lo
+        que no tiene una superficie sólida sobre la que se pueda caminar. Las bandas de
+        colores que se ven en la imagen son nubes movidas por vientos muy fuertes.
+      </p>
+    </div>
+    <div id="jupiter2">
+      <p>
+        Tiene un diámetro de unos 143.000 km, está a unos 778 millones de kilómetros del
+        Sol y tarda casi 12 años en darle una vuelta. Estas son sus cuatro lunas más
+        grandes, descubiertas por Galileo en 1610:
+      </p>
+      <table border="1">
+        <tr>
+          <th>Luna</th>
+          <th>Diámetro aproximado</th>
+        </tr>
+        <tr>
+          <td>Ío</td>
+          <td>3.640 km</td>
+        </tr>
+        <tr>
+          <td>Europa</td>
+          <td>3.120 km</td>
+        </tr>
+        <tr>
+          <td>Ganímedes</td>
+          <td>5.270 km</td>
+        </tr>
+        <tr>
+          <td>Calisto</td>
+          <td>4.820 km</td>
+        </tr>
+      </table>
+    </div>
+    <div id="jupiter3">
+      <p>
+        Su día es el más corto de todos los planetas, ya que gira sobre sí mismo en unas
+        10 horas. La Gran Mancha Roja de la fotografía es una tormenta gigante más ancha
+        que la Tierra, que se lleva observando desde hace más de 150 años.
+      </p>
+      <img src="imagenes/mancha_roja.jpg" alt="La Gran Mancha Roja de Júpiter fotografiada por la sonda Voyager 1" width="300">
+    </div>
+
+    <!-- Saturno -->
+    <div id="saturno1">
+      <p>
+        Saturno es el sexto planeta y el segundo más grande del sistema solar. Al igual
+        que Júpiter, es un gigante gaseoso de hidrógeno y helio. Es muy fácil de reconocer
+        por sus anillos, que están formados por miles de millones de trozos de hielo y
+        roca de tamaños muy distintos.
+      </p>
+    </div>
+    <div id="saturno2">
+      <p>
+        Tiene un diámetro de unos 120.500 km, está a unos 1.430 millones de kilómetros del
+        Sol y tarda unos 29 años y medio en darle una vuelta. Estos son algunos de sus
+        elementos más conocidos:
+      </p>
+      <dl>
+        <dt>División de Cassini</dt>
+        <dd>Gran hueco oscuro que separa dos de sus anillos principales.</dd>
+        <dt>Titán</dt>
+        <dd>Su luna más grande, con unos 5.150 km de diámetro y una atmósfera densa.</dd>
+        <dt>Encélado</dt>
+        <dd>Luna pequeña y helada que expulsa chorros de agua al espacio.</dd>
+      </dl>
+    </div>
+    <div id="saturno3">
+      <p>
+        Saturno es menos denso que el agua, el único planeta del sistema solar con esta
+        característica. La sonda Cassini lo estudió de cerca desde 2004 hasta 2017, cuando
+        terminó su misión lanzándose contra el planeta.
+      </p>
+    </div>
+
+    <!-- Urano -->
+    <div id="urano1">
+      <p>
+        Urano es el séptimo planeta del sistema solar. Se le llama gigante de hielo porque,
+        además de hidrógeno y helio, contiene mucha agua, amoníaco y metano. El metano de
+        su atmósfera absorbe la luz roja y por eso lo vemos de color azul verdoso.
+      </p>
+    </div>
+    <div id="urano2">
+      <p>
+        Tiene un diámetro de unos 51.000 km, está a unos 2.870 millones de kilómetros del
+        Sol y tarda 84 años en darle una vuelta. Sus características principales son:
+      </p>
+      <ul>
+        <li>Un eje de giro inclinado unos 98 grados.</li>
+        <li>Un día de unas 17 horas.</li>
+        <li>Un sistema de 13 anillos finos y oscuros.</li>
+        <li>Temperaturas que bajan hasta unos -224 °C.</li>
+      </ul>
+    </div>
+    <div id="urano3">
+      <p>
+        Gira prácticamente tumbado, como si rodara por su órbita. Fue descubierto por
+        William Herschel en 1781, el primer planeta hallado con telescopio. Solo una sonda
+        lo ha visitado: la Voyager 2, que pasó cerca de él en 1986.
+      </p>
+    </div>
+
+    <!-- Neptuno -->
+    <div id="neptuno1">
+      <p>
+        Neptuno es el octavo planeta y el más lejano al Sol. Igual que Urano, es un gigante
+        de hielo, con una atmósfera de hidrógeno, helio y metano que le da su color azul.
+        Recibe muy poca luz del Sol, pero tiene un clima muy activo, con grandes tormentas.
+      </p>
+    </div>
+    <div id="neptuno2">
+      <p>
+        Tiene un diámetro de unos 49.500 km y está a unos 4.500 millones de kilómetros del
+        Sol. Tarda unos 165 años en darle una vuelta, así que desde que se descubrió solo
+        ha completado una órbita. Su día dura unas 16 horas.
+      </p>
+    </div>
+    <div id="neptuno3">
+      <p>
+        Se descubrió en 1846 gracias a las matemáticas: Le Verrier calculó dónde debía
+        estar y Galle lo encontró con el telescopio. Sus vientos son los más rápidos del
+        sistema solar, de más de 2.000 km/h, y su mayor luna, Tritón, gira en sentido
+        contrario al del planeta.
+      </p>
+    </div>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+Fotos de Wikimedia Commons (https://commons.wikimedia.org):
+
+saxofon.png - "Etude Alto Saxophone.JPG" - Ryan Hoots - CC BY 4.0
+trompeta.png - "Yamaha Trumpet YTR-8335LA crop.jpg" - Yamaha Corporation - CC BY-SA 4.0
+bateria.png - "Zestaw perkusyjny Element Power Fusion firmy Ludwig.jpg" - muzyczny.pl - CC BY-SA 4.0
+cajon.png - "Cajon Drum.jpg" - Stephen Head - CC BY-SA 4.0
+bongos.png - "Bongos Meinl HB100-NT.jpg" - muzyczny.pl - CC BY-SA 4.0
+piano.png - "Steinway & Sons upright piano, model K-132" - Steinway & Sons - CC BY-SA 3.0
+sintetizador.png - "KORG Polysix.jpg" - Svuntutheysari - CC BY-SA 3.0
+acordeon.png - "Santucci accordion - Christopher's ruby red.jpg" - John - CC BY-SA 2.0
+
+Las fotos se han reducido de tamaño y se les ha añadido fondo blanco para hacerlas cuadradas.
+Generadas con IA (Canva): guitarra.png, violin.png, bajo.png, flauta.png
