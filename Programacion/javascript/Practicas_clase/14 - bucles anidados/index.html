@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mosaicos con bucles anidados</title>
+    <script>
+        // Paleta de colores pastel en una cadena
+        var paletaTexto = "pink, lightblue, lavender, peachpuff, honeydew, mistyrose";
+
+        // Función que da el anexo de la práctica
+        function colorAleatorioDesdeCadena() {
+            var cadena = paletaTexto;
+            var pos = Math.floor(Math.random() * cadena.length);
+
+            // Buscar coma anterior
+            var inicio = cadena.lastIndexOf(",", pos);
+            if (inicio === -1) inicio = 0;
+            else inicio += 1;
+
+            // Buscar coma posterior
+            var fin = cadena.indexOf(",", pos);
+            if (fin === -1) fin = cadena.length;
+
+            var color = cadena.substring(inicio, fin).trim();
+            return color;
+        }
+
+        function generar() {
+            let filas = parseInt(document.getElementById("filas").value);
+            let columnas = parseInt(document.getElementById("columnas").value);
+            let tamano = parseInt(document.getElementById("tamano").value);
+            let colorPrincipal = document.getElementById("colorPrincipal").value;
+            let colorHover = document.getElementById("colorHover").value;
+            let bordes = document.getElementById("bordes").checked;
+
+            if (isNaN(filas) || isNaN(columnas) || isNaN(tamano) || filas <= 0 || columnas <= 0 || tamano <= 0) {
+                alert("Escribe filas, columnas y tamaño mayores que 0");
+                return;
+            }
+
+            let contenedor = document.getElementById("contenedor");
+            contenedor.innerHTML = "";
+
+            // Calcular el tamaño del mosaico
+            let grosorBorde = 0;
+            if (bordes) {
+                grosorBorde = 1;
+            }
+            let ladoCelda = tamano + grosorBorde * 2;
+            contenedor.style.width = (columnas * ladoCelda) + "px";
+            contenedor.style.height = (filas * ladoCelda) + "px";
+
+            let html = "<table cellspacing='0' cellpadding='0'>";
+
+            // Bucle externo: filas
+            for (let i = 0; i < filas; i++) {
+                html = html + "<tr>";
+
+                // Bucle interno: cuadros de la fila
+                for (let j = 0; j < columnas; j++) {
+                    let color = colorPrincipal;
+                    let eventos = "";
+
+                    if (document.getElementById("modoArtistico").checked) {
+                        color = colorAleatorioDesdeCadena();
+                    } else if (document.getElementById("modoInteractivo").checked) {
+                        eventos = " onmouseover=\"this.style.backgroundColor='" + colorHover + "'\"" +
+                                  " onmouseout=\"this.style.backgroundColor='" + colorPrincipal + "'\"";
+                    }
+
+                    let borde = "";
+                    if (bordes) {
+                        borde = "border: 1px solid black;";
+                    }
+
+                    html = html + "<td style='width: " + tamano + "px; height: " + tamano + "px; background-color: " + color + "; " + borde + "'" + eventos + "></td>";
+                }
+
+                html = html + "</tr>";
+            }
+
+            html = html + "</table>";
+            contenedor.innerHTML = html;
+        }
+
+        function limpiar() {
+            let contenedor = document.getElementById("contenedor");
+            contenedor.innerHTML = "";
+            contenedor.style.width = "";
+            contenedor.style.height = "";
+        }
+    </script>
+</head>
+<body>
+    <h1>Generador de mosaicos con bucles anidados</h1>
+    <p>Filas: <input type="number" id="filas" value="5"></p>
+    <p>Columnas: <input type="number" id="columnas" value="8"></p>
+    <p>Tamaño del cuadrito (px): <input type="number" id="tamano" value="30"></p>
+    <p>Color principal: <input type="color" id="colorPrincipal" value="#3399ff"></p>
+    <p>Color al pasar el ratón: <input type="color" id="colorHover" value="#ffcc00"></p>
+    <p><input type="checkbox" id="bordes"> Incluir bordes</p>
+    <p>
+        Modo de dibujo:
+        <input type="radio" name="modo" id="modoNormal" checked> Normal
+        <input type="radio" name="modo" id="modoArtistico"> Cuadro artístico
+        <input type="radio" name="modo" id="modoInteractivo"> Tablero interactivo
+    </p>
+    <p>
+        <button onclick="generar()">Generar mosaico</button>
+        <button onclick="limpiar()">Limpiar mosaico</button>
+    </p>
+    <div id="contenedor"></div>
+</body>
+</html>

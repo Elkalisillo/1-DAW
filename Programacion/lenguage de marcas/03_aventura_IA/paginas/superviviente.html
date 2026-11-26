@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Dra. Vega · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Módulo de cultivo</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/superviviente.svg" alt="Una persona con traje espacial y una linterna entre la vegetación del invernadero" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 018 · Día 412</p>
+    <h1>La Dra. Vega</h1>
+
+    <div class="narracion">
+      <p>Detrás de una compuerta sellada con cinta encuentras a la Dra. Elena Vega, flaca y ojerosa, con una linterna y una llave inglesa. Detrás de ella, cinco tripulantes más duermen sobre sacos. <em>«Sabía que ARIA te despertaría algún día»</em>, sonríe.</p>
+      <p>Te explica que Flora-X no soporta el frío: por eso se han refugiado junto al sistema de refrigeración. Pero no aguantarán mucho más. Para salir de aquí hace falta energía para la lanzadera... o que alguien en la Tierra sepa que siguen vivos.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Cuál es el plan?</h2>
+      <form class="elige" onsubmit="elegirRadio(); return false;">
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="reactor.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Ir al reactor para dar energía a la lanzadera</strong><small>Vega guiará a los demás hasta el hangar.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="esclusa.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Salir al exterior a reparar la antena</strong><small>Pedir un rescate a la Tierra.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="hangar.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Ir al hangar a revisar la lanzadera</strong><small>Primero comprobar que puede volar.</small></span>
+        </label>
+        <button type="submit" class="boton">Confirmar decisión</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

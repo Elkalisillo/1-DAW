@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de IMC</title>
+    <script>
+        function calcularIMC() {
+            let peso = parseFloat(document.getElementById("peso").value);
+            let altura = parseFloat(document.getElementById("altura").value);
+
+            if (isNaN(peso) || isNaN(altura)) {
+                alert("Rellena el peso y la altura con números");
+                return;
+            }
+            if (peso < 30 || peso > 200) {
+                alert("El peso tiene que estar entre 30 y 200 kg");
+                return;
+            }
+            if (altura < 1 || altura > 2.5) {
+                alert("La altura tiene que estar entre 1 y 2.5 metros");
+                return;
+            }
+
+            let imc = peso / Math.pow(altura, 2);
+            imc = Math.round(imc * 100) / 100;
+
+            let diagnostico = "";
+            let imagen = "";
+
+            if (imc < 18.5) {
+                diagnostico = "Bajo peso";
+                imagen = "imagenes/bajopeso.svg";
+            } else if (imc < 25) {
+                diagnostico = "Peso normal";
+                imagen = "imagenes/normal.svg";
+            } else if (imc < 30) {
+                diagnostico = "Sobrepeso";
+                imagen = "imagenes/sobrepeso.svg";
+            } else {
+                diagnostico = "Obesidad";
+                imagen = "imagenes/obesidad.svg";
+            }
+
+            document.getElementById("resultado").innerHTML =
+                "<p>Tu IMC es: " + imc + "</p>" +
+                "<p>Diagnóstico: " + diagnostico + "</p>" +
+                "<img src='" + imagen + "' width='150'>";
+        }
+    </script>
+</head>
+<body>
+    <h1>Calculadora de IMC</h1>
+    <p>Peso (kg): <input type="text" id="peso"></p>
+    <p>Altura (m): <input type="text" id="altura"></p>
+    <p><button onclick="calcularIMC()">Calcular IMC</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

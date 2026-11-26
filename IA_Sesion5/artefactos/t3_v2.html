@@ -1,0 +1,62 @@
+<title>Guía Brote de riego</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+/* Póster vertical: cabecera con tesis, 4 fichas de planta alineadas y una banda final con la regla de oro */
+:root{--verde:#4F7A3A;--salvia:#A8C3A0;--crema:#F4EBDD;--terra:#C8653B;--carbon:#2B2B2B;--papel:#FBF7F0;
+--display:"Fraunces",Georgia,serif;--body:"Nunito Sans","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--crema);color:var(--carbon);font-family:var(--body);padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.poster{max-width:1000px;margin:0 auto;display:grid;gap:28px}
+header{display:grid;gap:8px}
+.marca{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-size:14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.02;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--terra)}
+.lead{font-size:18px;max-width:60ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ficha{background:var(--papel);border-radius:18px;padding:20px;display:grid;gap:14px;align-content:start}
+.ficha h2{font-family:var(--display);font-size:26px;margin:0}
+.lat{font-style:italic;color:#6b6b6b;font-size:14px;margin-top:-10px}
+.fila{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;font-size:15px}
+.fila b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde)}
+.gotas{display:flex;gap:4px}
+.gotas i{width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--salvia)}
+.gotas i.on{background:var(--verde)}
+.nivel{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:13px;background:var(--salvia);color:var(--carbon)}
+.nivel.dif{background:var(--terra);color:#fff}
+.regla{background:var(--verde);color:var(--crema);border-radius:18px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.regla .num{font-family:var(--display);font-size:64px;font-weight:800;line-height:1;color:var(--salvia)}
+.regla p{margin:0;font-size:18px}
+footer{font-size:13px;color:#555}
+</style>
+<div class="poster">
+<header>
+<span class="marca">Brote · guía rápida</span>
+<h1>Tu planta no necesita más agua. <em>Necesita la justa.</em></h1>
+<p class="lead">Cuatro plantas de interior habituales, de la más fácil a la más exigente. Las gotas indican cuánto riego pide cada una.</p>
+</header>
+<section class="grid">
+<article class="ficha"><h2>Sansevieria</h2><div class="lat">Dracaena trifasciata</div>
+<div class="fila"><b>Luz</b><span>Cualquiera, incluso poca</span></div>
+<div class="fila"><b>Riego</b><span class="gotas"><i class="on"></i><i></i><i></i><i></i></span></div>
+<div class="fila"><b>Cada</b><span>2–4 semanas</span></div>
+<div><span class="nivel">Muy fácil</span></div></article>
+<article class="ficha"><h2>Pothos</h2><div class="lat">Epipremnum aureum</div>
+<div class="fila"><b>Luz</b><span>Indirecta, tolera sombra</span></div>
+<div class="fila"><b>Riego</b><span class="gotas"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+<div class="fila"><b>Cada</b><span>Con 2–3 cm de tierra seca</span></div>
+<div><span class="nivel">Fácil</span></div></article>
+<article class="ficha"><h2>Monstera</h2><div class="lat">Monstera deliciosa</div>
+<div class="fila"><b>Luz</b><span>Indirecta brillante</span></div>
+<div class="fila"><b>Riego</b><span class="gotas"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+<div class="fila"><b>Cada</b><span>1–2 semanas</span></div>
+<div><span class="nivel">Media</span></div></article>
+<article class="ficha"><h2>Calathea</h2><div class="lat">Goeppertia spp.</div>
+<div class="fila"><b>Luz</b><span>Indirecta suave, sin sol directo</span></div>
+<div class="fila"><b>Riego</b><span class="gotas"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+<div class="fila"><b>Cada</b><span>Tierra siempre algo húmeda</span></div>
+<div><span class="nivel dif">Exigente</span></div></article>
+</section>
+<section class="regla"><div class="num">1</div><p><b>Regla de oro:</b> mete un dedo en la tierra antes de regar. Si los primeros centímetros siguen húmedos, espera. El exceso de riego pudre las raíces y es el fallo más habitual en plantas de interior.</p></section>
+<footer>Pautas generales de cuidado; cada casa tiene su luz y su humedad. La app de Brote ajusta el calendario a tu planta con una foto.</footer>
+</div>

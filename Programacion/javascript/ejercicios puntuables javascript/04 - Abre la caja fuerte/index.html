@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Abre la caja fuerte</title>
+    <script>
+        // Combinación secreta
+        let secreto1 = 0;
+        let secreto2 = 0;
+        let secreto3 = 0;
+
+        // Números que el jugador tiene puestos
+        let valor1 = 0;
+        let valor2 = 0;
+        let valor3 = 0;
+
+        // Control del juego
+        let intentos = 0;
+        let maxIntentos = 5;
+        let historial = "";
+        let combinacionesProbadas = "";
+
+        function generarCombinacion() {
+            secreto1 = Math.floor(Math.random() * 10);
+            secreto2 = Math.floor(Math.random() * 10);
+            secreto3 = Math.floor(Math.random() * 10);
+        }
+
+        // Pone en pantalla las imágenes de los tres números
+        function pintarNumeros() {
+            document.getElementById("num1").src = "imagenes/" + valor1 + ".svg";
+            document.getElementById("num2").src = "imagenes/" + valor2 + ".svg";
+            document.getElementById("num3").src = "imagenes/" + valor3 + ".svg";
+        }
+
+        // Suma o resta 1 a uno de los números (cantidad vale 1 o -1)
+        function cambiar(numero, cantidad) {
+            if (numero == 1) {
+                valor1 = valor1 + cantidad;
+                if (valor1 > 9) valor1 = 0;
+                if (valor1 < 0) valor1 = 9;
+            } else if (numero == 2) {
+                valor2 = valor2 + cantidad;
+                if (valor2 > 9) valor2 = 0;
+                if (valor2 < 0) valor2 = 9;
+            } else {
+                valor3 = valor3 + cantidad;
+                if (valor3 > 9) valor3 = 0;
+                if (valor3 < 0) valor3 = 9;
+            }
+            pintarNumeros();
+        }
+
+        // Muestra u oculta las flechas de un número
+        function verFlechas(numero, visible) {
+            let estado = "hidden";
+            if (visible) {
+                estado = "visible";
+            }
+            document.getElementById("arriba" + numero).style.visibility = estado;
+            document.getElementById("abajo" + numero).style.visibility = estado;
+        }
+
+        // Compara un número, cambia sus flechas y devuelve el texto de la pista
+        function pista(numero, nombre, valor, secreto) {
+            document.getElementById("arriba" + numero).src = "imagenes/arriba.svg";
+            document.getElementById("abajo" + numero).src = "imagenes/abajo.svg";
+
+            if (valor < secreto) {
+                document.getElementById("arriba" + numero).src = "imagenes/arriba_pista.svg";
+                return "El " + nombre + " número es menor";
+            } else if (valor > secreto) {
+                document.getElementById("abajo" + numero).src = "imagenes/abajo_pista.svg";
+                return "El " + nombre + " número es mayor";
+            } else {
+                verFlechas(numero, false);
+                return "El " + nombre + " número es correcto";
+            }
+        }
+
+        function probarCombinacion() {
+            let combinacion = valor1 + "-" + valor2 + "-" + valor3;
+
+            // Combinación repetida: no cuenta
+            if (combinacionesProbadas.indexOf("[" + combinacion + "]") != -1) {
+                document.getElementById("mensajes").innerHTML = "Ya has probado esta combinación";
+                return;
+            }
+            combinacionesProbadas = combinacionesProbadas + "[" + combinacion + "]";
+
+            intentos++;
+            document.getElementById("intento").innerHTML = "Intento " + intentos + " de " + maxIntentos;
+
+            let pista1 = pista(1, "primer", valor1, secreto1);
+            let pista2 = pista(2, "segundo", valor2, secreto2);
+            let pista3 = pista(3, "tercer", valor3, secreto3);
+
+            document.getElementById("mensajes").innerHTML = pista1 + "<br>" + pista2 + "<br>" + pista3;
+
+            historial = historial + "<li>Intento " + intentos + ": " + valor1 + " " + valor2 + " " + valor3 +
+                " → " + pista1 + ", " + pista2 + ", " + pista3 + "</li>";
+            document.getElementById("historial").innerHTML = historial;
+
+            if (valor1 == secreto1 && valor2 == secreto2 && valor3 == secreto3) {
+                let valoracion = "";
+                if (intentos == 1) {
+                    valoracion = "Habilidad excelente";
+                } else if (intentos <= 3) {
+                    valoracion = "Buena intuición";
+                } else {
+                    valoracion = "Has necesitado esforzarte";
+                }
+                document.getElementById("estado").innerHTML = "¡Has abierto la caja fuerte! " + valoracion +
+                    "<br><img src='imagenes/felicidades.svg' width='150'>";
+                terminarJuego();
+            } else if (intentos >= maxIntentos) {
+                document.getElementById("estado").innerHTML = "Has gastado los 5 intentos. La caja sigue cerrada.";
+                terminarJuego();
+            }
+        }
+
+        function terminarJuego() {
+            verFlechas(1, false);
+            verFlechas(2, false);
+            verFlechas(3, false);
+            document.getElementById("botonProbar").disabled = true;
+            document.getElementById("botonReiniciar").style.display = "inline";
+        }
+
+        function reiniciarJuego() {
+            generarCombinacion();
+            valor1 = 0;
+            valor2 = 0;
+            valor3 = 0;
+            intentos = 0;
+            historial = "";
+            combinacionesProbadas = "";
+            pintarNumeros();
+
+            for (let i = 1; i <= 3; i++) {
+                verFlechas(i, true);
+                document.getElementById("arriba" + i).src = "imagenes/arriba.svg";
+                document.getElementById("abajo" + i).src = "imagenes/abajo.svg";
+            }
+
+            document.getElementById("mensajes").innerHTML = "";
+            document.getElementById("estado").innerHTML = "Adivina la combinación";
+            document.getElementById("intento").innerHTML = "Intento 0 de " + maxIntentos;
+            document.getElementById("historial").innerHTML = "";
+            document.getElementById("combinacion").innerHTML = "";
+            document.getElementById("botonProbar").disabled = false;
+            document.getElementById("botonReiniciar").style.display = "none";
+        }
+
+        function mostrarCombinacion() {
+            document.getElementById("combinacion").innerHTML = secreto1 + " " + secreto2 + " " + secreto3;
+        }
+    </script>
+</head>
+<body onload="reiniciarJuego()">
+    <h1>Abre la caja fuerte</h1>
+
+    <!-- Zona de introducción de la combinación -->
+    <table style="background-image: url('imagenes/caja.svg'); width: 420px; height: 320px;">
+        <tr>
+            <td align="center"><img id="arriba1" src="imagenes/arriba.svg" onclick="cambiar(1, 1)"></td>
+            <td align="center"><img id="arriba2" src="imagenes/arriba.svg" onclick="cambiar(2, 1)"></td>
+            <td align="center"><img id="arriba3" src="imagenes/arriba.svg" onclick="cambiar(3, 1)"></td>
+        </tr>
+        <tr>
+            <td align="center"><img id="num1" src="imagenes/0.svg"></td>
+            <td align="center"><img id="num2" src="imagenes/0.svg"></td>
+            <td align="center"><img id="num3" src="imagenes/0.svg"></td>
+        </tr>
+        <tr>
+            <td align="center"><img id="abajo1" src="imagenes/abajo.svg" onclick="cambiar(1, -1)"></td>
+            <td align="center"><img id="abajo2" src="imagenes/abajo.svg" onclick="cambiar(2, -1)"></td>
+            <td align="center"><img id="abajo3" src="imagenes/abajo.svg" onclick="cambiar(3, -1)"></td>
+        </tr>
+    </table>
+
+    <p>
+        <button id="botonProbar" onclick="probarCombinacion()">Probar combinación</button>
+        <button id="botonReiniciar" onclick="reiniciarJuego()" style="display: none;">Reiniciar juego</button>
+    </p>
+    <p id="mensajes"></p>
+
+    <!-- Zona de información del juego -->
+    <h2>Información</h2>
+    <p id="intento"></p>
+    <p id="estado"></p>
+
+    <h2>Historial de intentos</h2>
+    <ul id="historial"></ul>
+
+    <!-- Zona de comprobación -->
+    <h2>Comprobación</h2>
+    <p><button onclick="mostrarCombinacion()">Mostrar combinación</button> <span id="combinacion"></span></p>
+</body>
+</html>

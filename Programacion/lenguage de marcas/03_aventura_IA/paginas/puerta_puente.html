@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La puerta del puente · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Acceso al puente</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/puerta.svg" alt="Puerta blindada hexagonal con rayas de advertencia y un teclado numérico al lado" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 004 · Día 412</p>
+    <h1>La puerta del puente</h1>
+
+    <div class="narracion">
+      <p>La puerta blindada es un hexágono enorme rodeado de franjas amarillas y negras. En el centro, un círculo rojo con la palabra <strong>LOCK</strong>. La pantalla del teclado no pide un número: pide una palabra.</p>
+      <p>Debajo hay una pregunta grabada, el acertijo que eligió el capitán como contraseña. Tienes tres intentos antes de que el sistema active el protocolo de cuarentena.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Introduce la contraseña</h2>
+      <form class="terminal" onsubmit="comprobarRespuesta(['eco'], 'puente.html', 'final_bloqueo.html'); return false;">
+        <p class="terminal-cabecera">TERMINAL &gt; 3 intentos disponibles</p>
+        <p class="terminal-linea">«Hablo sin boca y oigo sin oídos. No tengo cuerpo, pero repito todo lo que dices.» ¿Qué soy?</p>
+        <div class="fila">
+          <input type="text" id="respuesta" placeholder="Escribe tu respuesta…" autocomplete="off">
+          <button type="submit" class="boton">Enviar</button>
+        </div>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+      <p class="volver"><a href="corredor.html">← Mejor volver al corredor</a></p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

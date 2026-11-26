@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de fechas</title>
+    <script>
+        // Muestra la fecha y hora actual y la actualiza cada segundo
+        function mostrarHoraActual() {
+            let ahora = new Date();
+            document.getElementById("horaActual").innerHTML = "Fecha y hora actual: " + ahora.toLocaleDateString("es-ES") + " " + ahora.toLocaleTimeString("es-ES");
+        }
+
+        function iniciar() {
+            mostrarHoraActual();
+            setInterval(mostrarHoraActual, 1000);
+        }
+
+        function calcular() {
+            let valor1 = document.getElementById("fecha1").value;
+            let valor2 = document.getElementById("fecha2").value;
+
+            if (valor1 == "") {
+                alert("Elige una fecha");
+                return;
+            }
+
+            let fecha = new Date(valor1);
+            let hoy = new Date();
+            let resultado = "";
+
+            // 1. Fecha en formato legible
+            let legible = fecha.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+            legible = legible.charAt(0).toUpperCase() + legible.substring(1);
+            resultado += "Fecha seleccionada: " + legible + "<br>";
+
+            // 2. Día de la semana
+            let diaSemana = fecha.toLocaleDateString("es-ES", { weekday: "long" });
+            resultado += "Día de la semana: " + diaSemana + "<br>";
+
+            // 3. Días que han pasado o que faltan
+            let diferencia = hoy.getTime() - fecha.getTime();
+            let dias = Math.floor(Math.abs(diferencia) / (1000 * 60 * 60 * 24));
+            if (diferencia >= 0) {
+                resultado += "Han pasado " + dias + " días desde esa fecha.<br>";
+            } else {
+                resultado += "Faltan " + dias + " días para llegar a esa fecha.<br>";
+            }
+
+            // 4. Antigüedad en años, meses y días (solo si es pasada)
+            if (diferencia >= 0) {
+                let anios = hoy.getFullYear() - fecha.getFullYear();
+                let meses = hoy.getMonth() - fecha.getMonth();
+                let diasEdad = hoy.getDate() - fecha.getDate();
+
+                if (diasEdad < 0) {
+                    meses--;
+                    // Días que tiene el mes anterior al actual
+                    diasEdad = diasEdad + new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate();
+                }
+                if (meses < 0) {
+                    anios--;
+                    meses = meses + 12;
+                }
+                resultado += "Antigüedad aproximada: " + anios + " años, " + meses + " meses y " + diasEdad + " días<br>";
+            }
+
+            // 5. Fecha dentro de 100 días
+            let dentro100 = new Date(valor1);
+            dentro100.setDate(dentro100.getDate() + 100);
+            resultado += "Fecha dentro de 100 días desde entonces: " + dentro100.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) + "<br>";
+
+            // 6. Formato ISO
+            resultado += "Formato ISO: " + fecha.toISOString() + "<br>";
+
+            // 7. Hora actual
+            resultado += "Hora actual: " + hoy.toLocaleTimeString("es-ES") + "<br>";
+
+            // 8. Tiempo hasta la medianoche
+            let medianoche = new Date();
+            medianoche.setHours(24, 0, 0, 0);
+            let minutosHastaMedianoche = Math.floor((medianoche.getTime() - hoy.getTime()) / (1000 * 60));
+            let horas = Math.floor(minutosHastaMedianoche / 60);
+            let minutos = minutosHastaMedianoche % 60;
+            resultado += "Faltan " + horas + " horas y " + minutos + " minutos para la medianoche.<br>";
+
+            // 9. Trimestre
+            let mes = fecha.getMonth();
+            if (mes <= 2) {
+                resultado += "La fecha corresponde al primer trimestre del año.<br>";
+            } else if (mes <= 5) {
+                resultado += "La fecha corresponde al segundo trimestre del año.<br>";
+            } else if (mes <= 8) {
+                resultado += "La fecha corresponde al tercer trimestre del año.<br>";
+            } else {
+                resultado += "La fecha corresponde al cuarto trimestre del año.<br>";
+            }
+
+            // 10. Comparar con la segunda fecha
+            if (valor2 != "") {
+                let fecha2 = new Date(valor2);
+                let diasEntre = Math.round(Math.abs(fecha2.getTime() - fecha.getTime()) / (1000 * 60 * 60 * 24));
+                resultado += "<br>Fecha 1: " + valor1 + "<br>";
+                resultado += "Fecha 2: " + valor2 + "<br>";
+                resultado += "Diferencia total: " + diasEntre + " días<br>";
+            }
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+    </script>
+</head>
+<body onload="iniciar()">
+    <h1>Calculadora de fechas importantes</h1>
+    <p id="horaActual"></p>
+    <p>Fecha: <input type="date" id="fecha1"></p>
+    <p>Segunda fecha (opcional): <input type="date" id="fecha2"></p>
+    <p><button onclick="calcular()">Calcular datos</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

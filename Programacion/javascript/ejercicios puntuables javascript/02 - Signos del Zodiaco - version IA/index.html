@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiaco · Versión IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/zodiaco.js" defer></script>
+</head>
+<body>
+    <canvas id="cielo" aria-hidden="true"></canvas>
+
+    <header class="cabecera">
+        <p class="antetitulo">✦ Versión IA ✦</p>
+        <h1>Zodiaco</h1>
+        <p class="lema">Doce constelaciones, doce maneras de ser. Escribe tu signo, gira la rueda o descubre cuál te toca según tu cumpleaños.</p>
+    </header>
+
+    <main>
+        <section class="panel-busqueda">
+            <div class="rueda-zona">
+                <div class="rueda-marco">
+                    <div class="puntero" aria-hidden="true"></div>
+                    <svg id="rueda" viewBox="0 0 320 320" role="group" aria-label="Rueda del zodiaco"></svg>
+                    <div class="rueda-centro" id="ruedaCentro">
+                        <span class="rueda-glifo" id="ruedaGlifo">✦</span>
+                        <span class="rueda-nombre" id="ruedaNombre">Elige un signo</span>
+                    </div>
+                </div>
+                <p class="pista">Haz clic en un signo de la rueda</p>
+            </div>
+
+            <div class="formularios">
+                <form class="tarjeta formulario" id="formNombre" autocomplete="off">
+                    <h2><span class="numero">1</span> Busca por nombre</h2>
+                    <label for="signo">Nombre del signo</label>
+                    <div class="fila">
+                        <input type="text" id="signo" placeholder="Por ejemplo: leo, Géminis, ESCORPIO…">
+                        <button type="submit" class="boton">Mostrar signo</button>
+                    </div>
+                    <p class="nota">Da igual si usas mayúsculas, minúsculas o tildes.</p>
+                </form>
+
+                <form class="tarjeta formulario" id="formFecha" autocomplete="off">
+                    <h2><span class="numero">2</span> Calcula tu signo</h2>
+                    <div class="fila fecha">
+                        <div>
+                            <label for="dia">Día</label>
+                            <input type="text" id="dia" inputmode="numeric" placeholder="15">
+                        </div>
+                        <div class="crece">
+                            <label for="mes">Mes (número o nombre)</label>
+                            <input type="text" id="mes" list="meses" placeholder="agosto u 8">
+                            <datalist id="meses">
+                                <option value="enero"><option value="febrero"><option value="marzo">
+                                <option value="abril"><option value="mayo"><option value="junio">
+                                <option value="julio"><option value="agosto"><option value="septiembre">
+                                <option value="octubre"><option value="noviembre"><option value="diciembre">
+                            </datalist>
+                        </div>
+                    </div>
+                    <button type="submit" class="boton ancho">Calcular signo</button>
+                    <p class="aviso" id="avisoFecha" role="alert"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="resultado" class="resultado" aria-live="polite"></section>
+
+        <div class="zona-compat">
+            <button type="button" id="botonCompat" class="boton boton-compat" hidden>
+                <span aria-hidden="true">♡</span> Ver compatibilidades
+            </button>
+        </div>
+
+        <section id="compatibilidad" class="compatibilidad" aria-live="polite"></section>
+
+        <section class="elementos">
+            <h2 class="titulo-seccion">Los cuatro elementos</h2>
+            <p class="subtitulo-seccion">Cada signo pertenece a un elemento. Pulsa uno para iluminar sus signos en la rueda.</p>
+            <div class="rejilla-elementos" id="elementos"></div>
+        </section>
+
+        <section class="tarjeta ofiuco">
+            <h2>✦ ¿Y el signo número 13?</h2>
+            <p>
+                El Sol no pasa solo por doce constelaciones, sino por trece. Entre el 29 de noviembre y el 18 de diciembre
+                atraviesa <b>Ofiuco</b>, el Portador de la Serpiente. Los babilonios lo dejaron fuera para que el año
+                encajara con sus doce meses, y la astrología occidental lo sigue ignorando hoy en día.
+            </p>
+        </section>
+    </main>
+
+    <footer class="pie">
+        Ejercicio «Signos del Zodiaco» · Versión generada con IA · La astrología es un juego, no una ciencia ✦
+    </footer>
+</body>
+</html>

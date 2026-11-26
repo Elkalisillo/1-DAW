@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="1280" height="480">
+<rect width="640" height="240" rx="28" fill="#F4EBDD"/>
+<g transform="translate(70,40)">
+<path d="M80 150 C80 110 80 90 80 70" stroke="#4F7A3A" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M80 90 C40 90 20 60 22 30 C55 28 82 50 80 90 Z" fill="#4F7A3A"/>
+<path d="M80 75 C118 72 140 45 138 12 C100 12 78 38 80 75 Z" fill="#A8C3A0"/>
+<path d="M30 150 L130 150 L118 175 L42 175 Z" fill="#C8653B"/>
+</g>
+<text x="240" y="150" font-family="Avenir Next, Nunito Sans, Helvetica, sans-serif" font-weight="800" font-size="104" fill="#2B2B2B" letter-spacing="-2">brote</text>
+<circle cx="548" cy="146" r="9" fill="#C8653B"/>
+</svg>

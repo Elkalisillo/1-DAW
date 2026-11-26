@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo del importe de una compra</title>
+    <script>
+        // Devuelve el 10 % del precio
+        function calcularDescuento(precio) {
+            return precio * 0.10;
+        }
+
+        // Devuelve lo que hay que pagar por todas las unidades
+        function calcularTotal(precio, unidades) {
+            let descuento = calcularDescuento(precio);
+            return (precio - descuento) * unidades;
+        }
+
+        // Escribe una compra en el contenedor
+        function mostrarCompra(precio, unidades) {
+            let descuento = calcularDescuento(precio);
+            let total = calcularTotal(precio, unidades);
+
+            document.getElementById("resultado").innerHTML +=
+                "<p>Precio por unidad: " + precio + " €<br>" +
+                "Unidades: " + unidades + "<br>" +
+                "Descuento por unidad: " + descuento.toFixed(2) + " €<br>" +
+                "Total a pagar: " + total.toFixed(2) + " €</p>";
+        }
+
+        function calcular() {
+            document.getElementById("resultado").innerHTML = "";
+            mostrarCompra(20, 3);
+            mostrarCompra(15, 2);
+            mostrarCompra(8, 5);
+        }
+    </script>
+</head>
+<body onload="calcular()">
+    <h1>Cálculo del importe de una compra</h1>
+    <p>La tienda aplica un 10 % de descuento a todos los productos.</p>
+    <div id="resultado"></div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La señal · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Cúpula de observación</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/senal.svg" alt="Onda luminosa sobre un fondo de nebulosas azules con círculos concéntricos" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 016 · Día 412</p>
+    <h1>La señal</h1>
+
+    <div class="narracion">
+      <p>El telescopio gira con un zumbido y la imagen se aclara. La señal no es ruido: es un patrón. Se repite cada 7,3 segundos y contiene... números primos. 2, 3, 5, 7, 11, 13...</p>
+      <p>ARIA susurra: <em>«Kai, esto no lo ha enviado nadie de la Tierra»</em>. El transmisor del observatorio tiene potencia suficiente para contestar. La antena exterior, si la reparas, podría enviar la respuesta mucho más lejos.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Qué haces con la señal?</h2>
+      <form class="elige fila" onsubmit="elegirLista(); return false;">
+        <select id="lista">
+          <option value="">— Elige una acción —</option>
+          <option value="final_contacto.html">Responder a la señal con el transmisor</option>
+          <option value="esclusa.html">Salir a reparar la antena para amplificarla</option>
+          <option value="puente.html">Grabarla y volver al puente</option>
+        </select>
+        <button type="submit" class="boton">Ejecutar</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El observatorio · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Cúpula de observación</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/observatorio.svg" alt="Cúpula de cristal con vistas a una galaxia espiral y nebulosas violetas, con un telescopio" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 015 · Día 412</p>
+    <h1>El observatorio</h1>
+
+    <div class="narracion">
+      <p>La cúpula del observatorio te deja sin aliento. Una galaxia espiral brilla sobre tu cabeza entre nubes de gas violeta. Por un momento olvidas todo lo demás.</p>
+      <p>El radiotelescopio lleva días captando algo. En la pantalla parpadea un mensaje automático: <em>«SEÑAL NO NATURAL DETECTADA. Introduzca la constelación de origen para enfocar»</em>.</p>
+      <p>Junto al teclado, alguien ha garabateado en un pósit: <em>«Viene del cazador. El de las tres estrellas en el cinturón»</em>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Enfoca el telescopio</h2>
+      <form class="terminal" onsubmit="comprobarRespuesta(['orion'], 'senal.html', 'puente.html'); return false;">
+        <p class="terminal-cabecera">TERMINAL &gt; 3 intentos disponibles</p>
+        <p class="terminal-linea">¿Desde qué constelación llega la señal?</p>
+        <div class="fila">
+          <input type="text" id="respuesta" placeholder="Nombre de la constelación…" autocomplete="off">
+          <button type="submit" class="boton">Enviar</button>
+        </div>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+      <p class="volver"><a href="puente.html">← Volver al puente</a></p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

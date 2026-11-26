@@ -11,10 +11,14 @@
             "id": "a3225f92fb3dc050",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/jesus/Downloads/Zelda-OoT-Remake-AllinOne-v1.0/README.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nueva pestaña"
+              "title": "README"
             }
           }
         ]

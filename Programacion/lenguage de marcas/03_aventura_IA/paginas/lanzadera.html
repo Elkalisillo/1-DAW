@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Albatros · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Hangar · Lanzadera</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/lanzadera.svg" alt="Lanzadera blanca despegando con los motores encendidos" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 014 · Día 412</p>
+    <h1>La Albatros</h1>
+
+    <div class="narracion">
+      <p>El reactor ruge, ahora con un tono grave y constante. En el hangar, las luces de la <em>Albatros</em> se encienden una tras otra: <strong>ENERGÍA 100 %</strong>. Te sientas a los mandos y los motores despiertan.</p>
+      <p>Entonces la radio cruje: <em>«...Kai... ¿me oyes? Soy Elena Vega. Voy hacia el hangar con los supervivientes. Somos seis. Danos cinco minutos... por favor»</em>.</p>
+      <p>El indicador de órbita marca que la estación empieza a caer. Cinco minutos son mucho tiempo.</p>
+    </div>
+
+    <section class="decision">
+      <h2>La decisión más difícil</h2>
+      <div class="botonera">
+        <button type="button" class="boton " onclick="irA('final_amanecer.html')">Esperar a la Dra. Vega y los demás</button>
+        <button type="button" class="boton peligro" onclick="irA('final_huida_solo.html')">Despegar ahora mismo</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuenta letras</title>
+    <script>
+        function analizar() {
+            let texto = document.getElementById("texto").value;
+            let letra = document.getElementById("letra").value;
+            let color = document.getElementById("color").value;
+            let contenedor = document.getElementById("contenedor");
+
+            contenedor.innerHTML = "";
+
+            if (letra == "") {
+                alert("Escribe la letra que quieres buscar");
+                return;
+            }
+            if (letra.length > 1) {
+                alert("Escribe solo una letra");
+                return;
+            }
+
+            let html = "";
+            let posicion = texto.indexOf(letra);
+
+            while (posicion != -1) {
+                html = html + "<div style='display: inline-block; width: 20px; height: 20px; margin: 3px; border: 1px solid black; background-color: " + color + ";'></div>";
+                posicion = texto.indexOf(letra, posicion + 1);
+            }
+
+            contenedor.innerHTML = html;
+        }
+    </script>
+</head>
+<body>
+    <h1>Cuenta letras</h1>
+    <p>Texto:</p>
+    <textarea id="texto" rows="5" cols="50"></textarea>
+    <p>Letra a buscar: <input type="text" id="letra"></p>
+    <p>Color del cubo: <input type="color" id="color" value="#ff0000"></p>
+    <p><button onclick="analizar()">Analizar texto</button></p>
+    <div id="contenedor"></div>
+</body>
+</html>

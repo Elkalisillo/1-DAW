@@ -1,0 +1,206 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Entregable Sesión 5 · Imagen con IA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+@page{size:A4;margin:16mm 15mm}
+:root{--verde:#4F7A3A;--salvia:#A8C3A0;--crema:#F4EBDD;--terra:#C8653B;--carbon:#2B2B2B;--papel:#FBF7F0}
+*{box-sizing:border-box}
+body{font-family:"Nunito Sans",Helvetica,Arial,sans-serif;color:var(--carbon);font-size:10.5pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:34pt}
+h2{font-size:20pt;color:var(--verde);margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid var(--salvia)}
+h3{font-size:13pt;margin:6mm 0 2mm}
+p{margin:0 0 2.5mm}
+.page{page-break-before:always}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between;background:var(--crema);padding:16mm;border-radius:6mm}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-size:9pt}
+.prompt{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:8.6pt;background:var(--papel);border-left:3px solid var(--terra);padding:3mm 4mm;margin:2mm 0 3mm;white-space:pre-wrap}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+figure{margin:0;break-inside:avoid}
+figure img,figure svg{width:100%;display:block;border-radius:2mm}
+figcaption{font-size:8.5pt;color:#555;margin-top:1.5mm}
+.nota{background:var(--crema);border-radius:3mm;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
+.nota b{color:var(--verde)}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:2mm 0 3mm}
+th,td{padding:2mm;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+th{background:var(--crema)}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.sw div{border-radius:2mm;height:22mm;padding:2mm;font-size:8.5pt;font-weight:700;display:flex;align-items:flex-end}
+a{color:var(--verde)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:9pt}
+</style></head><body>
+
+<section class="cover">
+<div><div class="eyebrow">IA aplicada · Sesión 5 · Imagen con IA</div></div>
+<div>
+<svg viewBox="0 0 640 240" style="width:120mm"><g transform="translate(20,40)"><path d="M80 150 C80 110 80 90 80 70" stroke="#4F7A3A" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M80 90 C40 90 20 60 22 30 C55 28 82 50 80 90 Z" fill="#4F7A3A"/><path d="M80 75 C118 72 140 45 138 12 C100 12 78 38 80 75 Z" fill="#A8C3A0"/><path d="M30 150 L130 150 L118 175 L42 175 Z" fill="#C8653B"/></g><text x="190" y="150" font-family="Nunito Sans, Avenir Next, Helvetica, sans-serif" font-weight="800" font-size="104" fill="#2B2B2B" letter-spacing="-2">brote</text><circle cx="498" cy="146" r="9" fill="#C8653B"/></svg>
+<h1 style="margin-top:8mm">Entregable Sesión 5<br>Imagen con IA</h1>
+<p style="font-size:13pt;max-width:140mm;margin-top:5mm">Talleres de clase y trabajo de la semana aplicados a <b>Brote</b>, la idea de negocio de mi proyecto final: una suscripción mensual de plantas de interior con una app que usa IA para diagnosticar cada planta a partir de una foto y decirte cómo cuidarla.</p>
+</div>
+<div style="font-size:10pt">Alumno: Jesús Cuadrado Muñoz &nbsp;·&nbsp; Curso CS2627 &nbsp;·&nbsp; 25 de noviembre de 2026</div>
+</section>
+
+<!-- ============ PARTE A ============ -->
+<section class="page">
+<div class="eyebrow">Parte A · Talleres de clase</div>
+<h2>Taller 1 · Del prompt vago al prompt visual</h2>
+<p>Herramienta: <b>Canva IA</b> (generador de imágenes de Canva). Mismo tema, dos prompts.</p>
+<div class="g2">
+<figure><div class="prompt">una planta bonita</div><img src="../canva/t1_vago.jpg"><figcaption>Prompt vago. La IA rellena todo lo que no le digo: sale una foto realista y genérica de stock, con colores y estilo que no tienen nada que ver con mi marca.</figcaption></figure>
+<figure><div class="prompt">Sujeto: una monstera joven en una maceta de barro terracota sobre una mesa de madera clara junto a una ventana, con una regadera pequeña al lado.
+Estilo: ilustración editorial plana con textura de grano suave, trazos redondeados, sin texto.
+Composición: plano medio, planta ligeramente a la izquierda (regla de tercios), mucho espacio negativo a la derecha.
+Luz: luz cálida de primera hora de la mañana entrando de lado, sombras suaves alargadas.
+Formato: cuadrado 1:1, paleta verde #4F7A3A, salvia #A8C3A0, crema #F4EBDD y terracota #C8653B.</div><img src="../canva/t1_bueno.jpg"><figcaption>Prompt reescrito con las cinco piezas.</figcaption></figure>
+</div>
+<div class="nota"><b>Qué cambia.</b> Con las cinco piezas la imagen deja de ser «una planta cualquiera» y pasa a ser una imagen de Brote: el estilo ilustrado, la paleta y el espacio libre a la derecha (que me sirve para poner texto) salen tal y como los pedí. La pieza que más cambia el resultado es el <i>estilo</i>; la de la <i>composición</i> es la que hace la imagen utilizable en un diseño.</div>
+</section>
+
+<section class="page">
+<h2>Taller 2 · Mismo prompt, tres herramientas</h2>
+<p>Usé el prompt reescrito del Taller 1 (en FLUX, traducido al inglés) en tres herramientas distintas.</p>
+<div class="g3">
+<figure><img src="../canva/t1_bueno.jpg"><figcaption><b>Canva IA</b></figcaption></figure>
+<figure><img src="../img/t2_flux.jpg"><figcaption><b>FLUX.1 [schnell]</b> en Hugging Face</figcaption></figure>
+<figure><img src="../artefactos/t2_claude.jpg"><figcaption><b>Claude</b> (le pedí la ilustración como código SVG)</figcaption></figure>
+</div>
+<table>
+<tr><th style="width:18%">Herramienta</th><th>Fidelidad al prompt</th><th>Estilo</th><th>Velocidad</th></tr>
+<tr><td><b>Canva IA</b></td><td>Alta. Respeta la paleta, la regadera, la ventana y el espacio libre a la derecha.</td><td>Ilustración plana limpia, muy cerca de lo pedido. Grano suave.</td><td>~15 s. Créditos limitados en la cuenta gratuita (se me acabaron a las 4 imágenes).</td></tr>
+<tr><td><b>FLUX.1 schnell</b></td><td>Media-alta. Todos los elementos están, pero la regadera sale gris metálica y la planta queda centrada.</td><td>Ilustración más detallada y con más profundidad; menos plana.</td><td>~5-10 s. Gratis con cupo diario por IP.</td></tr>
+<tr><td><b>Claude (SVG)</b></td><td>Media. Coloca bien cada elemento y usa exactamente los colores hexadecimales.</td><td>Muy geométrico y simple; no hace texturas ni luz realista.</td><td>~30 s. Se puede editar a mano porque es código.</td></tr>
+</table>
+<div class="nota"><b>Decisión para mi proyecto: Canva IA.</b> Es la que mejor mantiene la paleta y el estilo de marca, y además puedo montar las piezas (carrusel, cómic) en el mismo sitio donde genero la imagen. FLUX lo dejo como alternativa gratuita cuando se acaben los créditos, y Claude/SVG solo para iconos y elementos vectoriales como el logotipo, donde necesito colores exactos y archivos escalables.</div>
+</section>
+
+<section class="page">
+<h2>Taller 3 · Infografía exprés con Artefactos de Claude</h2>
+<p>Tema: luz y riego de cuatro plantas de interior habituales. Le pedí a Claude un artefacto HTML y lo mejoré en una segunda iteración.</p>
+<h3>Iteración 1</h3>
+<div class="prompt">Hazme una infografía como artefacto sobre cómo cuidar 4 plantas de interior (pothos, monstera, sansevieria y calathea): luz, riego y dificultad.</div>
+<figure><img src="../artefactos/t3_v1.jpg" style="border:1px solid #ddd;width:80%"><figcaption>Resultado 1: correcto pero es una tabla, no una infografía. Sin jerarquía visual ni colores de marca.</figcaption></figure>
+<h3>Iteración 2</h3>
+<div class="prompt">Conviértelo en un póster vertical con la identidad de Brote: paleta #4F7A3A, #A8C3A0, #F4EBDD, #C8653B y #2B2B2B. Un titular que diga la idea principal, una ficha por planta ordenadas de más fácil a más exigente, el riego como iconos de gotas en vez de texto y una banda final con la regla de oro.</div>
+<figure><img src="../artefactos/t3_v2.jpg" style="width:auto;max-height:105mm"><figcaption>Resultado 2 · <a href="https://claude.ai/artifact/Dw4QD4PbDARQN1jY1QWJBi">artefacto publicado</a></figcaption></figure>
+</section>
+
+<section class="page">
+<h3 style="margin-top:0">Comparación con un generador de imágenes</h3>
+<div class="g2" style="align-items:start">
+<figure><img src="../img/t3_genimg.jpg"><figcaption>Misma petición en un generador de imágenes (Pollinations). Prompt: «infographic poster about how to care for houseplants, watering, light, icons, numbers, labels, green and terracotta».</figcaption></figure>
+<div>
+<table>
+<tr><th></th><th>Artefacto de Claude</th><th>Generador de imágenes</th></tr>
+<tr><td>Texto</td><td>Legible y correcto, en español.</td><td>Letras inventadas o deformadas.</td></tr>
+<tr><td>Datos</td><td>Los que yo le doy; los puedo revisar.</td><td>Números y etiquetas sin sentido.</td></tr>
+<tr><td>Edición</td><td>Cambio un dato y se actualiza.</td><td>Hay que regenerar entera.</td></tr>
+<tr><td>Estética</td><td>Limpia, depende de lo que pida.</td><td>Más «bonita» a primera vista.</td></tr>
+</table>
+<div class="nota"><b>Conclusión.</b> Para información (infografías, datos, esquemas) uso artefactos: lo que pone es verdad y se puede corregir. El generador de imágenes sirve para ilustraciones, no para comunicar datos.</div>
+</div></div>
+</section>
+
+<section class="page">
+<h2>Taller práctico · Mi kit visual</h2>
+<h3 style="margin-top:0">Caso 1 · Logotipo provisional, paleta, estilo y prompt base</h3>
+<div class="g2" style="align-items:center">
+<figure><svg viewBox="0 0 640 240" style="background:#F4EBDD;border-radius:3mm"><g transform="translate(40,40)"><path d="M80 150 C80 110 80 90 80 70" stroke="#4F7A3A" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M80 90 C40 90 20 60 22 30 C55 28 82 50 80 90 Z" fill="#4F7A3A"/><path d="M80 75 C118 72 140 45 138 12 C100 12 78 38 80 75 Z" fill="#A8C3A0"/><path d="M30 150 L130 150 L118 175 L42 175 Z" fill="#C8653B"/></g><text x="210" y="150" font-family="Nunito Sans, Avenir Next, Helvetica, sans-serif" font-weight="800" font-size="104" fill="#2B2B2B" letter-spacing="-2">brote</text><circle cx="518" cy="146" r="9" fill="#C8653B"/></svg><figcaption>Logotipo provisional, hecho con Claude en SVG (vectorial y con los colores exactos).</figcaption></figure>
+<div><p><b>Estilo:</b> ilustración editorial plana con grano suave, formas redondeadas, luz cálida de mañana y mucho espacio libre. Cercano y optimista, nada técnico.</p><p><b>Tipografía:</b> Nunito Sans (titulares y texto) y Fraunces para titulares editoriales.</p></div>
+</div>
+<div class="sw" style="margin-top:4mm">
+<div style="background:#4F7A3A;color:#F4EBDD">Verde brote<br>#4F7A3A</div>
+<div style="background:#A8C3A0">Salvia<br>#A8C3A0</div>
+<div style="background:#F4EBDD;border:1px solid #ddd">Crema<br>#F4EBDD</div>
+<div style="background:#C8653B;color:#fff">Terracota<br>#C8653B</div>
+<div style="background:#2B2B2B;color:#F4EBDD">Carbón<br>#2B2B2B</div>
+</div>
+<p style="margin-top:4mm"><b>Prompt base</b> (lo fijo y solo cambio la escena del final):</p>
+<div class="prompt">Ilustración editorial plana con textura de grano suave, trazos redondeados y amables, paleta limitada verde #4F7A3A, salvia #A8C3A0, crema #F4EBDD y terracota #C8653B, luz cálida de mañana, composición limpia con mucho espacio negativo, sin texto. Escena: [ … ]</div>
+<div class="g3">
+<figure><img src="../canva/kit1_canva.jpg"><figcaption>Escena: una chica abre una caja con un pothos (la suscripción llega a casa).</figcaption></figure>
+<figure><img src="../canva/kit2_crop.jpg"><figcaption>Escena: un móvil diagnostica una planta con hojas amarillas.</figcaption></figure>
+<figure><img src="../img/kit3.jpg"><figcaption>Escena: estantería llena de plantas sanas (esta la hice con Pollinations al acabarse los créditos de Canva; se nota menos detalle).</figcaption></figure>
+</div>
+</section>
+
+<section class="page">
+<h3 style="margin-top:0">Caso 2 · Carrusel de 4 piezas para redes, montado en Canva</h3>
+<p>Formato Instagram 4:5. Cuenta una historia en cuatro pasos: problema, entrega, app y llamada a la acción. Usa las imágenes del kit y solo la paleta de marca. <a href="https://canva.link/m1nfeg9e3tuhddd">Diseño en Canva</a>.</p>
+<div class="g4">
+<figure><img src="../canva/carrusel1.jpg"><figcaption>1 · Gancho</figcaption></figure>
+<figure><img src="../canva/carrusel2.jpg"><figcaption>2 · Te llega a casa</figcaption></figure>
+<figure><img src="../canva/carrusel3.jpg"><figcaption>3 · La app</figcaption></figure>
+<figure><img src="../canva/carrusel4.jpg"><figcaption>4 · Cierre y CTA</figcaption></figure>
+</div>
+<h3>Caso 3 · Infografía</h3>
+<p>Es la infografía de la iteración 2 del Taller 3, ya con la identidad de Brote (ver página del Taller 3).</p>
+<h3>Caso 4 · Portada 16:9 y visual explicativo para una presentación</h3>
+<figure>
+<div style="aspect-ratio:16/9;border-radius:2mm;overflow:hidden;background:#F4EBDD;display:grid;grid-template-columns:1fr 1fr">
+<div style="padding:9% 8%;display:flex;flex-direction:column;justify-content:center;gap:3mm">
+<svg viewBox="0 0 200 200" style="width:16mm"><g transform="translate(20,10)"><path d="M80 150 C80 110 80 90 80 70" stroke="#4F7A3A" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M80 90 C40 90 20 60 22 30 C55 28 82 50 80 90 Z" fill="#4F7A3A"/><path d="M80 75 C118 72 140 45 138 12 C100 12 78 38 80 75 Z" fill="#A8C3A0"/><path d="M30 150 L130 150 L118 175 L42 175 Z" fill="#C8653B"/></g></svg>
+<div class="eyebrow">Demo Day · 2027</div>
+<div style="font-family:Fraunces,serif;font-weight:800;font-size:30pt;line-height:1">Brote</div>
+<div style="font-size:11pt;max-width:60mm">Plantas que duran. Suscripción de plantas de interior con un cuidador de IA en tu móvil.</div>
+</div>
+<img src="../canva/kit1_canva.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:0">
+</div>
+<figcaption>Portada 16:9: logotipo, título y una imagen del kit, todo con la paleta de marca.</figcaption></figure>
+<figure style="margin-top:4mm">
+<div style="aspect-ratio:16/9;background:#FBF7F0;border-radius:2mm;padding:5%;display:grid;grid-template-rows:auto 1fr;gap:4%">
+<div style="font-family:Fraunces,serif;font-weight:800;font-size:18pt">Cómo funciona Brote</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4%;align-items:stretch">
+<div style="background:#A8C3A0;border-radius:3mm;padding:8%"><div style="font-family:Fraunces,serif;font-size:26pt;font-weight:800;color:#4F7A3A">1</div><b>Te suscribes</b><br>Dices qué luz y espacio tienes en casa.</div>
+<div style="background:#4F7A3A;color:#F4EBDD;border-radius:3mm;padding:8%"><div style="font-family:Fraunces,serif;font-size:26pt;font-weight:800;color:#A8C3A0">2</div><b>Te llega la planta</b><br>Cada mes, una planta elegida para ti.</div>
+<div style="background:#C8653B;color:#fff;border-radius:3mm;padding:8%"><div style="font-family:Fraunces,serif;font-size:26pt;font-weight:800;color:#F4EBDD">3</div><b>Foto y diagnóstico</b><br>La IA ve qué le pasa y te dice qué hacer.</div>
+</div></div>
+<figcaption>Visual explicativo del funcionamiento en tres pasos, con los colores de la paleta.</figcaption></figure>
+</section>
+
+<section class="page">
+<h2>Historia corta en cómic</h2>
+<p><b>«Lucía y Pipo».</b> Lucía no consigue mantener viva ninguna planta hasta que descubre Brote. Cinco viñetas generadas con IA (Pollinations, modelo FLUX) con una descripción fija de la protagonista y la misma semilla para que salga igual en todas. Las viñetas y los bocadillos están montados en Canva.</p>
+<div class="prompt">comic panel, girl with curly brown hair, mustard sweater, round glasses [acción de la viñeta], flat illustration, grain texture, sage green and cream and terracotta palette, no text   (seed fija: 31)</div>
+<figure><img src="../canva/comic.jpg" style="width:auto;max-height:158mm;margin:0 auto"><figcaption>Cómic montado en Canva · <a href="https://canva.link/xn6f1ncalx0h87v">diseño en Canva</a> (página 5)</figcaption></figure>
+<div class="nota"><b>Consistencia de personajes.</b> Repetir la misma descripción (pelo rizado, gafas redondas, jersey mostaza) y la misma semilla funcionó muy bien: Lucía es reconocible en las cinco viñetas. Lo que no salió fue el estilo: el generador ignoró «flat illustration» y dio un acabado semirrealista que no encaja del todo con la marca, y a Pipo no le dibujó la cara. Para el proyecto final usaría una imagen de referencia del personaje y un generador que respete mejor el estilo (como Canva IA).</div>
+</section>
+
+<!-- ============ PARTE B ============ -->
+<section class="page">
+<div class="eyebrow">Parte B · Trabajo de la semana</div>
+<h2>1 · Reto de diseño: paleta y estilo definitivos aplicados a una pieza nueva</h2>
+<p>Cierro la identidad de Brote con la paleta de cinco colores y el estilo del kit, sin cambios respecto al taller: me funcionó en todas las piezas y todas parecen de la misma familia.</p>
+<table>
+<tr><th>Uso</th><th>Color</th><th>Código</th></tr>
+<tr><td>Principal, titulares y botones</td><td>Verde brote</td><td class="mono">#4F7A3A</td></tr>
+<tr><td>Fondos secundarios e iconos</td><td>Salvia</td><td class="mono">#A8C3A0</td></tr>
+<tr><td>Fondo general</td><td>Crema</td><td class="mono">#F4EBDD</td></tr>
+<tr><td>Acento: llamadas a la acción, macetas</td><td>Terracota</td><td class="mono">#C8653B</td></tr>
+<tr><td>Texto</td><td>Carbón</td><td class="mono">#2B2B2B</td></tr>
+</table>
+<p><b>Pieza nueva:</b> cartel de lanzamiento de la web de Brote (para la landing y para imprimir en el Demo Day). Para la ilustración reutilizo la monstera del Taller 1 hecha con Canva IA, porque ya sigue el estilo de marca y deja libre la zona derecha para el texto. Prompt base usado:</p><div class="prompt">Ilustración editorial plana con textura de grano suave, trazos redondeados y amables, paleta limitada verde #4F7A3A, salvia #A8C3A0, crema #F4EBDD y terracota #C8653B, luz cálida de mañana, composición limpia con mucho espacio negativo, sin texto. Escena: monstera joven en maceta de terracota junto a una ventana, con una regadera pequeña, espacio libre a la derecha.</div><p></p>
+<div class="g2" style="align-items:start">
+<figure>
+<div style="position:relative;aspect-ratio:1/1;border-radius:2mm;overflow:hidden">
+<img src="../canva/t1_bueno.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0">
+<div style="position:absolute;right:6%;top:9%;width:46%;text-align:left">
+<div class="eyebrow" style="color:#4F7A3A">Abrimos en primavera</div>
+<div style="font-family:Fraunces,serif;font-weight:800;font-size:19pt;line-height:1.02;margin-top:2mm">Tu primera planta que no se muere</div>
+<div style="display:inline-block;margin-top:3mm;background:#C8653B;color:#fff;font-weight:800;padding:1.5mm 3.5mm;border-radius:99px;font-size:8.5pt">Primer mes gratis · brote.app</div>
+</div></div>
+<figcaption>Pieza nueva aplicando paleta, tipografía y estilo.</figcaption></figure>
+<div class="nota" style="margin-top:0"><b>Por qué funciona.</b> La planta queda a la izquierda y el texto ocupa el espacio libre de la derecha, así nada compite. La terracota solo aparece en la maceta y en el botón (lo que quiero que se mire) y el fondo crema es el mismo de todas las piezas. Si la pongo junto al carrusel y la portada, se ve que son de la misma marca.</div>
+</div>
+</section>
+
+<section class="page">
+<h2>2 · Artefacto en Claude: infografía nueva con datos</h2>
+<p><b>Tema:</b> qué lenguajes de programación se usan más, comparado con lo que estudio en DAW. Me interesa porque quiero saber si lo que aprendo en el ciclo es lo que pide el mercado.</p>
+<p><b>Cómo lo hice:</b> busqué los datos en la fuente original (encuesta anual de Stack Overflow 2024, 65.437 desarrolladores de 185 países) y le pedí a Claude un artefacto con un gráfico de barras ordenado, los lenguajes de DAW resaltados en verde y tres datos clave abajo. Le pedí que pusiera la fuente completa al pie y que no añadiera ningún dato que no estuviera en la encuesta.</p>
+<div class="prompt">Crea una infografía vertical como artefacto con estos datos de la Stack Overflow Developer Survey 2024 (todos los encuestados, % que usó cada lenguaje): JavaScript 62,3; HTML/CSS 52,9; Python 51; SQL 51; TypeScript 38,5; Bash/Shell 33,9; Java 30,3; C# 27,1; C++ 23; C 20,3; PHP 18,2. Resalta en verde los que uso en 1.º de DAW (JavaScript, HTML/CSS, Python y SQL). Usa la paleta de Brote. Pon la fuente al pie.</div>
+<figure><img src="../artefactos/parteB_infografia.jpg" style="width:auto;max-height:140mm;margin:0 auto"><figcaption>Infografía exportada como imagen · <a href="https://claude.ai/artifact/2PjwWZejxWgY1WYe8t7WtV">artefacto publicado</a></figcaption></figure>
+<div class="nota"><b>Lo que saco.</b> Los cuatro lenguajes más usados del mundo según la encuesta (JavaScript, HTML/CSS, Python y SQL) son justo los que estoy usando este curso en DAW. La diferencia con el Taller 3 es que aquí los datos vienen de una fuente real y citada; el artefacto solo los ordena y los hace fáciles de leer.</div>
+</section>
+
+</body></html>

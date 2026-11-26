@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El hangar · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Hangar de lanzaderas</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/hangar.svg" alt="Hangar con una lanzadera blanca y cápsulas de escape en la pared, frente a un ventanal al espacio" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 012 · Día 412</p>
+    <h1>El hangar</h1>
+
+    <div class="narracion">
+      <p>El hangar es tan grande que tus pasos resuenan una y otra vez. Gritas «¿Hola?» y la sala te devuelve tu propia voz. <em>Eco... eco... eco...</em></p>
+      <p>La lanzadera <em>Albatros</em> ocupa el centro, pero su panel indica <strong>ENERGÍA 0 %</strong>: necesita que alguien estabilice el reactor. En la pared hay cuatro cápsulas de escape individuales. Una de ellas tiene la luz verde.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Qué haces?</h2>
+      <nav class="opciones">
+      <a class="opcion" href="reactor.html">
+        <span class="icono">⚡</span>
+        <span class="texto"><strong>Bajar al reactor para dar energía a la lanzadera</strong><small>Arriesgado, pero la lanzadera cabe toda la tripulación.</small></span>
+      </a>
+      <a class="opcion" href="final_huida_solo.html">
+        <span class="icono">◎</span>
+        <span class="texto"><strong>Meterte en la cápsula de escape</strong><small>Plaza para una persona. Despegue inmediato.</small></span>
+      </a>
+      <a class="opcion" href="puerta_puente.html">
+        <span class="icono">⌂</span>
+        <span class="texto"><strong>Ir al puente de mando</strong><small>Ahora sabes cuál es la contraseña, ¿verdad?</small></span>
+      </a>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

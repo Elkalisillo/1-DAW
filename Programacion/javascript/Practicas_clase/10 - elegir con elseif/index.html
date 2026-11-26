@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Valorar la temperatura</title>
+    <script>
+        function valorar() {
+            let temperatura = parseInt(document.getElementById("temperatura").value);
+            let mensaje = "";
+            let imagen = "";
+
+            if (temperatura <= 0) {
+                mensaje = "Hace mucho frío";
+                imagen = "imagenes/muchofrio.svg";
+            } else if (temperatura <= 10) {
+                mensaje = "Hace frío";
+                imagen = "imagenes/frio.svg";
+            } else if (temperatura <= 15) {
+                mensaje = "Hace fresco";
+                imagen = "imagenes/fresco.svg";
+            } else if (temperatura <= 22) {
+                mensaje = "Hace bueno";
+                imagen = "imagenes/bueno.svg";
+            } else if (temperatura <= 28) {
+                mensaje = "Hace calor";
+                imagen = "imagenes/calor.svg";
+            } else {
+                mensaje = "Hace mucho calor";
+                imagen = "imagenes/muchocalor.svg";
+            }
+
+            document.getElementById("resultado").innerHTML = "<p>" + mensaje + "</p><img src='" + imagen + "' width='150'>";
+        }
+    </script>
+</head>
+<body>
+    <h1>¿Qué tiempo hace?</h1>
+    <p>Temperatura: <input type="text" id="temperatura"> <button onclick="valorar()">Valorar</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

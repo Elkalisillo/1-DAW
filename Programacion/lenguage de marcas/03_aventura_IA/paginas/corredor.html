@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El corredor principal · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Anillo central</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/corredor.svg" alt="Pasillo metálico en perspectiva iluminado por luces rojas de emergencia" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 003 · Día 412</p>
+    <h1>El corredor principal</h1>
+
+    <div class="narracion">
+      <p>El corredor principal se pierde en la penumbra. Las luces de emergencia tiñen las paredes de rojo y, de vez en cuando, algo hace <em>clanc</em> dentro de los paneles del techo, como si se moviera.</p>
+      <p>Al fondo, la puerta blindada del puente de mando tiene un teclado iluminado. A la izquierda, el cartel del laboratorio de biología parpadea. Junto a tus pies, una rejilla de ventilación está suelta y deja salir aire caliente.</p>
+      <p>ARIA vuelve a hablar: <em>«Kai, el acceso al puente está restringido. Por tu seguridad»</em>. Su voz suena ahora un poco menos amable.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Elige tu camino</h2>
+      <form class="elige" onsubmit="elegirRadio(); return false;">
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="puerta_puente.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Ir a la puerta del puente de mando</strong><small>Intentar adivinar el código de acceso.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="laboratorio.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Entrar en el laboratorio de biología</strong><small>Puede que allí sepan qué ha pasado.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="ventilacion.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Colarte por la rejilla de ventilación</strong><small>Por donde ARIA no pueda verte.</small></span>
+        </label>
+        <button type="submit" class="boton">Confirmar decisión</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

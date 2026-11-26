@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La enfermería · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Módulo médico</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/enfermeria.svg" alt="Enfermería con una camilla, un monitor de constantes y un armario de viales de colores" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 002 · Día 412</p>
+    <h1>La enfermería</h1>
+
+    <div class="narracion">
+      <p>La enfermería está ordenada de una forma que da escalofríos: las camillas hechas, los instrumentos alineados... y nadie. Un monitor sigue dibujando la línea de un corazón que ya no está conectado a nada.</p>
+      <p>En el armario de viales encuentras un botiquín de emergencia y, apartada, una jeringa con un líquido violeta que brilla por sí solo. Tiene una etiqueta escrita a mano: <em>«EXPERIMENTAL – Flora-X – NO USAR»</em>.</p>
+      <p>Pegada en el cristal hay una nota de la Dra. Elena Vega: <em>«Si alguien lee esto: no te fíes de lo que crece en el invernadero. El código del puente lo conoce cualquiera que haya gritado en el hangar vacío: es lo único que te contesta»</em>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Qué haces?</h2>
+      <p class="pista">Apunta la pista de la Dra. Vega: la necesitarás más adelante.</p>
+      <div class="botonera">
+        <button type="button" class="boton " onclick="irA('corredor.html')">Coger el botiquín y salir al corredor</button>
+        <button type="button" class="boton peligro" onclick="irA('final_mutacion.html')">Inyectarte el suero violeta</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

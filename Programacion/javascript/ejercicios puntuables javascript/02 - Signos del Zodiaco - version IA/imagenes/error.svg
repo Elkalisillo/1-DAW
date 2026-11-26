@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<style>
+.disco { transform-origin: 120px 120px; animation: girar 9s linear infinite; }
+.fugaz { animation: caer 3.5s ease-in infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes caer { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: 1; } 40%, 100% { transform: translate(-150px,90px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .disco, .fugaz { animation: none; } }
+</style>
+<defs>
+<radialGradient id="cielo" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#2a1530"/><stop offset="1" stop-color="#070b1a"/></radialGradient>
+<linearGradient id="anillo" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59" stop-opacity="0"/><stop offset=".5" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></linearGradient>
+<linearGradient id="estela" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<circle cx="120" cy="120" r="118" fill="url(#cielo)"/>
+<g fill="#fff" opacity=".5"><circle cx="40" cy="60" r="1"/><circle cx="190" cy="50" r=".8"/><circle cx="60" cy="190" r="1"/><circle cx="200" cy="170" r=".7"/><circle cx="150" cy="30" r=".6"/><circle cx="30" cy="130" r=".8"/></g>
+<g class="disco"><ellipse cx="120" cy="120" rx="78" ry="22" fill="none" stroke="url(#anillo)" stroke-width="7" transform="rotate(-18 120 120)"/></g>
+<circle cx="120" cy="120" r="38" fill="#000"/>
+<circle cx="120" cy="120" r="41" fill="none" stroke="#ffc46b" stroke-opacity=".6" stroke-width="2"/>
+<text x="120" y="135" font-family="Georgia, serif" font-size="44" fill="#ffc46b" text-anchor="middle">?</text>
+<g class="fugaz"><line x1="200" y1="40" x2="240" y2="16" stroke="url(#estela)" stroke-width="2"/><circle cx="200" cy="40" r="2" fill="#fff"/></g>
+</svg>

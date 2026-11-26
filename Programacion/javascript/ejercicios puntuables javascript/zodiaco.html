@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Signos del Zodiaco</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f4f8; max-width: 700px; margin: auto; padding: 20px; }
+        h1, h2 { color: #49ce89; }
+        button { background-color: #49ce89; color: white; border: none; padding: 6px 12px; border-radius: 4px; margin: 3px; }
+        .caja { margin-top: 20px; padding: 10px; background-color: #ffffff; border: 2px solid #49ce89; border-radius: 8px; }
+        .error { color: red; font-weight: bold; }
+    </style>
+    <script>
+
+        // Aquí se guarda el signo que se está mostrando, para las compatibilidades
+        let signoActual = "";
+
+        // Lee el signo de la caja de texto y lo muestra
+        function mostrarSigno() {
+            let signo = document.getElementById("signo").value.toLowerCase();
+            mostrarInfo(signo);
+        }
+
+        // Muestra la imagen y la descripción del signo con un switch
+        function mostrarInfo(signo) {
+            let nombre = "";
+            let fechas = "";
+            let elemento = "";
+            let descripcion = "";
+            let imagen = "";
+
+            switch (signo) {
+                case "aries":
+                    nombre = "Aries";
+                    fechas = "Del 21 de marzo al 19 de abril";
+                    elemento = "Fuego";
+                    descripcion = "Es valiente, enérgico y con mucha iniciativa. Le gusta ser el primero en todo, aunque a veces es impaciente.";
+                    imagen = "aries.svg";
+                    break;
+                case "tauro":
+                    nombre = "Tauro";
+                    fechas = "Del 20 de abril al 20 de mayo";
+                    elemento = "Tierra";
+                    descripcion = "Es tranquilo, paciente y muy constante. Le gustan la comida, la comodidad y las cosas bien hechas, pero puede ser algo cabezota.";
+                    imagen = "tauro.svg";
+                    break;
+                case "geminis":
+                case "géminis":
+                    nombre = "Géminis";
+                    fechas = "Del 21 de mayo al 20 de junio";
+                    elemento = "Aire";
+                    descripcion = "Es curioso, divertido y muy hablador. Se adapta a todo con facilidad, aunque a veces cambia de opinión muy rápido.";
+                    imagen = "geminis.svg";
+                    break;
+                case "cancer":
+                case "cáncer":
+                    nombre = "Cáncer";
+                    fechas = "Del 21 de junio al 22 de julio";
+                    elemento = "Agua";
+                    descripcion = "Es sensible, cariñoso y muy protector con su familia y amigos. Es muy emocional y le cuesta olvidar las cosas.";
+                    imagen = "cancer.svg";
+                    break;
+                case "leo":
+                    nombre = "Leo";
+                    fechas = "Del 23 de julio al 22 de agosto";
+                    elemento = "Fuego";
+                    descripcion = "Es alegre, generoso y le encanta ser el centro de atención. Tiene mucha confianza en sí mismo, a veces demasiada.";
+                    imagen = "leo.svg";
+                    break;
+                case "virgo":
+                    nombre = "Virgo";
+                    fechas = "Del 23 de agosto al 22 de septiembre";
+                    elemento = "Tierra";
+                    descripcion = "Es ordenado, trabajador y muy detallista. Siempre quiere ayudar, aunque puede ser demasiado perfeccionista.";
+                    imagen = "virgo.svg";
+                    break;
+                case "libra":
+                    nombre = "Libra";
+                    fechas = "Del 23 de septiembre al 22 de octubre";
+                    elemento = "Aire";
+                    descripcion = "Es amable, justo y busca siempre el equilibrio. Odia las discusiones y le cuesta mucho tomar decisiones.";
+                    imagen = "libra.svg";
+                    break;
+                case "escorpio":
+                    nombre = "Escorpio";
+                    fechas = "Del 23 de octubre al 21 de noviembre";
+                    elemento = "Agua";
+                    descripcion = "Es intenso, apasionado y muy leal. Es bastante reservado y no le gusta nada que le mientan.";
+                    imagen = "escorpio.svg";
+                    break;
+                case "sagitario":
+                    nombre = "Sagitario";
+                    fechas = "Del 22 de noviembre al 21 de diciembre";
+                    elemento = "Fuego";
+                    descripcion = "Es optimista, aventurero y le encanta viajar. Dice siempre lo que piensa, aunque a veces no tiene mucho tacto.";
+                    imagen = "sagitario.svg";
+                    break;
+                case "capricornio":
+                    nombre = "Capricornio";
+                    fechas = "Del 22 de diciembre al 19 de enero";
+                    elemento = "Tierra";
+                    descripcion = "Es responsable, serio y muy ambicioso. Trabaja duro para conseguir sus metas, pero le cuesta relajarse.";
+                    imagen = "capricornio.svg";
+                    break;
+                case "acuario":
+                    nombre = "Acuario";
+                    fechas = "Del 20 de enero al 18 de febrero";
+                    elemento = "Aire";
+                    descripcion = "Es original, independiente y tiene ideas muy diferentes. Le gusta ayudar a los demás, pero necesita su libertad.";
+                    imagen = "acuario.svg";
+                    break;
+                case "piscis":
+                    nombre = "Piscis";
+                    fechas = "Del 19 de febrero al 20 de marzo";
+                    elemento = "Agua";
+                    descripcion = "Es soñador, creativo y muy empático. Se pone fácilmente en el lugar de los demás, aunque a veces vive en las nubes.";
+                    imagen = "piscis.svg";
+                    break;
+                default:
+                    nombre = "";
+            }
+
+            // Si el signo no existe se muestra el error y se oculta el botón de compatibilidades
+            if (nombre == "") {
+                signoActual = "";
+                document.getElementById("contenedor").innerHTML = `
+                    <div class="caja">
+                    <h2>Signo no encontrado</h2>
+                    <img src="02 - Signos del Zodiaco - imagenes/error.svg" alt="Error" width="150">
+                    <p class="error">El signo "${signo}" no existe. Revisa que esté bien escrito.</p>
+                    </div>
+                `;
+                document.getElementById("botonCompatibilidad").hidden = true;
+            } else {
+                signoActual = nombre;
+                document.getElementById("contenedor").innerHTML = `
+                    <div class="caja">
+                    <h2>${nombre}</h2>
+                    <img src="02 - Signos del Zodiaco - imagenes/${imagen}" alt="${nombre}" width="150">
+                    <p><b>Fechas:</b> ${fechas}</p>
+                    <p><b>Elemento:</b> ${elemento}</p>
+                    <p>${descripcion}</p>
+                    </div>
+                `;
+                document.getElementById("botonCompatibilidad").hidden = false;
+            }
+
+            // Se borran las compatibilidades del signo anterior
+            document.getElementById("compatibilidad").innerHTML = "";
+        }
+
+        // Muestra los dos signos más compatibles con un segundo switch
+        function verCompatibilidad() {
+            let compatibles = "";
+
+            switch (signoActual) {
+                case "Aries":
+                    compatibles = "Leo y Sagitario";
+                    break;
+                case "Tauro":
+                    compatibles = "Virgo y Capricornio";
+                    break;
+                case "Géminis":
+                    compatibles = "Libra y Acuario";
+                    break;
+                case "Cáncer":
+                    compatibles = "Escorpio y Piscis";
+                    break;
+                case "Leo":
+                    compatibles = "Aries y Sagitario";
+                    break;
+                case "Virgo":
+                    compatibles = "Tauro y Capricornio";
+                    break;
+                case "Libra":
+                    compatibles = "Géminis y Acuario";
+                    break;
+                case "Escorpio":
+                    compatibles = "Cáncer y Piscis";
+                    break;
+                case "Sagitario":
+                    compatibles = "Aries y Leo";
+                    break;
+                case "Capricornio":
+                    compatibles = "Tauro y Virgo";
+                    break;
+                case "Acuario":
+                    compatibles = "Géminis y Libra";
+                    break;
+                case "Piscis":
+                    compatibles = "Cáncer y Escorpio";
+                    break;
+            }
+
+            document.getElementById("compatibilidad").innerHTML = `
+                <div class="caja">
+                <h2>Compatibilidades de ${signoActual}</h2>
+                <p>Los signos más compatibles son: <b>${compatibles}</b></p>
+                </div>
+            `;
+        }
+
+        // Calcula el signo a partir del día y el mes de nacimiento
+        function calcularSigno() {
+            let dia = parseInt(document.getElementById("dia").value);
+            let textoMes = document.getElementById("mes").value.toLowerCase();
+            let mes = 0;
+            let signo = "";
+
+            // El mes se puede escribir con número o con letras
+            switch (textoMes) {
+                case "1":
+                case "enero":
+                    mes = 1;
+                    break;
+                case "2":
+                case "febrero":
+                    mes = 2;
+                    break;
+                case "3":
+                case "marzo":
+                    mes = 3;
+                    break;
+                case "4":
+                case "abril":
+                    mes = 4;
+                    break;
+                case "5":
+                case "mayo":
+                    mes = 5;
+                    break;
+                case "6":
+                case "junio":
+                    mes = 6;
+                    break;
+                case "7":
+                case "julio":
+                    mes = 7;
+                    break;
+                case "8":
+                case "agosto":
+                    mes = 8;
+                    break;
+                case "9":
+                case "septiembre":
+                    mes = 9;
+                    break;
+                case "10":
+                case "octubre":
+                    mes = 10;
+                    break;
+                case "11":
+                case "noviembre":
+                    mes = 11;
+                    break;
+                case "12":
+                case "diciembre":
+                    mes = 12;
+                    break;
+            }
+
+            if (isNaN(dia) || dia < 1 || dia > 31 || mes == 0) {
+                document.getElementById("errorFecha").innerHTML = "La fecha no es correcta. Escribe un día del 1 al 31 y un mes válido.";
+                return;
+            }
+            document.getElementById("errorFecha").innerHTML = "";
+
+            if ((mes == 3 && dia >= 21) || (mes == 4 && dia <= 19)) {
+                signo = "aries";
+            } else if ((mes == 4 && dia >= 20) || (mes == 5 && dia <= 20)) {
+                signo = "tauro";
+            } else if ((mes == 5 && dia >= 21) || (mes == 6 && dia <= 20)) {
+                signo = "geminis";
+            } else if ((mes == 6 && dia >= 21) || (mes == 7 && dia <= 22)) {
+                signo = "cancer";
+            } else if ((mes == 7 && dia >= 23) || (mes == 8 && dia <= 22)) {
+                signo = "leo";
+            } else if ((mes == 8 && dia >= 23) || (mes == 9 && dia <= 22)) {
+                signo = "virgo";
+            } else if ((mes == 9 && dia >= 23) || (mes == 10 && dia <= 22)) {
+                signo = "libra";
+            } else if ((mes == 10 && dia >= 23) || (mes == 11 && dia <= 21)) {
+                signo = "escorpio";
+            } else if ((mes == 11 && dia >= 22) || (mes == 12 && dia <= 21)) {
+                signo = "sagitario";
+            } else if ((mes == 12 && dia >= 22) || (mes == 1 && dia <= 19)) {
+                signo = "capricornio";
+            } else if ((mes == 1 && dia >= 20) || (mes == 2 && dia <= 18)) {
+                signo = "acuario";
+            } else {
+                signo = "piscis";
+            }
+
+            // Se escribe el signo en la caja de arriba y se muestra su información
+            document.getElementById("signo").value = signo;
+            mostrarInfo(signo);
+        }
+
+    </script>
+</head>
+<body>
+    <h1>Signos del Zodiaco</h1>
+
+    <h2>Busca tu signo</h2>
+    <p>Escribe el nombre de tu signo del zodiaco:</p>
+    <p>
+        <input type="text" id="signo">
+        <button onclick="mostrarSigno()">Mostrar signo</button>
+    </p>
+
+    <h2>¿No sabes tu signo?</h2>
+    <p>Escribe tu fecha de nacimiento. El mes puede ir en número o en letras.</p>
+    <p>
+        Día: <input type="text" id="dia" size="3">
+        Mes: <input type="text" id="mes" size="10">
+        <button onclick="calcularSigno()">Calcular signo</button>
+    </p>
+    <p class="error" id="errorFecha"></p>
+
+    <div id="contenedor"></div>
+
+    <p><button id="botonCompatibilidad" onclick="verCompatibilidad()" hidden>Ver compatibilidades</button></p>
+
+    <div id="compatibilidad"></div>
+</body>
+</html>

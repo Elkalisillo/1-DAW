@@ -1,0 +1,44 @@
+<title>Lenguajes que pide el mercado</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Nunito+Sans:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Póster vertical: titular, gráfico de barras ordenado y una lectura final; los lenguajes de DAW resaltados en verde */
+:root{--verde:#4F7A3A;--salvia:#A8C3A0;--crema:#F4EBDD;--terra:#C8653B;--carbon:#2B2B2B;--papel:#FBF7F0;
+--display:"Fraunces",Georgia,serif;--body:"Nunito Sans","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--crema);color:var(--carbon);font-family:var(--body);padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.poster{max-width:1000px;margin:0 auto;display:grid;gap:26px}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);font-size:14px}
+h1{font-family:var(--display);font-size:clamp(32px,5.6vw,56px);line-height:1.04;margin:6px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--terra)}
+.lead{font-size:18px;max-width:62ch;margin:0}
+.chart{background:var(--papel);border-radius:18px;padding:24px;display:grid;gap:10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--salvia)}
+.legend i.d{background:var(--verde)}
+.row{display:grid;grid-template-columns:110px 1fr 70px;gap:12px;align-items:center}
+.lang{font-family:var(--mono);font-size:15px}
+.track{height:22px;background:var(--crema);border-radius:6px;overflow:hidden}
+.bar{display:block;height:100%;background:var(--salvia);border-radius:6px}
+.row.daw .bar{background:var(--verde)}
+.row.daw .lang{font-weight:700}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.dato{background:var(--verde);color:var(--crema);border-radius:18px;padding:20px}
+.dato b{display:block;font-family:var(--display);font-size:44px;color:var(--salvia);line-height:1}
+.dato.t{background:var(--terra)} .dato.t b{color:var(--crema)}
+footer{font-size:13px;color:#555}
+</style>
+<div class="poster">
+<header><div class="eyebrow">Datos · Stack Overflow Developer Survey 2024</div>
+<h1>Lo que estudio en DAW es <em>lo que más se usa</em></h1>
+<p class="lead">Porcentaje de desarrolladores que usaron cada lenguaje durante el último año. En verde, los que estoy usando este curso en 1.º de Desarrollo de Aplicaciones Web.</p></header>
+<section class="chart"><div class="legend"><span><i class="d"></i>Lo uso en DAW</span><span><i></i>Otros</span></div><div class="row daw"><span class="lang">JavaScript</span><span class="track"><span class="bar" style="width:89.0%"></span></span><span class="val">62,3 %</span></div><div class="row daw"><span class="lang">HTML/CSS</span><span class="track"><span class="bar" style="width:75.6%"></span></span><span class="val">52,9 %</span></div><div class="row daw"><span class="lang">Python</span><span class="track"><span class="bar" style="width:72.9%"></span></span><span class="val">51,0 %</span></div><div class="row daw"><span class="lang">SQL</span><span class="track"><span class="bar" style="width:72.9%"></span></span><span class="val">51,0 %</span></div><div class="row"><span class="lang">TypeScript</span><span class="track"><span class="bar" style="width:55.0%"></span></span><span class="val">38,5 %</span></div><div class="row"><span class="lang">Bash/Shell</span><span class="track"><span class="bar" style="width:48.4%"></span></span><span class="val">33,9 %</span></div><div class="row"><span class="lang">Java</span><span class="track"><span class="bar" style="width:43.3%"></span></span><span class="val">30,3 %</span></div><div class="row"><span class="lang">C#</span><span class="track"><span class="bar" style="width:38.7%"></span></span><span class="val">27,1 %</span></div><div class="row"><span class="lang">C++</span><span class="track"><span class="bar" style="width:32.9%"></span></span><span class="val">23,0 %</span></div><div class="row"><span class="lang">C</span><span class="track"><span class="bar" style="width:29.0%"></span></span><span class="val">20,3 %</span></div><div class="row"><span class="lang">PHP</span><span class="track"><span class="bar" style="width:26.0%"></span></span><span class="val">18,2 %</span></div></section>
+<section class="datos">
+<div class="dato"><b>62,3 %</b>usa JavaScript, el lenguaje más extendido de la encuesta.</div>
+<div class="dato"><b>4 de 4</b>primeros puestos son lenguajes que ya uso en 1.º de DAW.</div>
+<div class="dato t"><b>65.437</b>personas de 185 países respondieron la encuesta en mayo de 2024.</div>
+</section>
+<footer>Fuente: Stack Overflow, «2024 Developer Survey», sección Technology › Most popular technologies › Programming, scripting, and markup languages (todos los encuestados, 60.171 respuestas a esta pregunta). survey.stackoverflow.co/2024</footer>
+</div>

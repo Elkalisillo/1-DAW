@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Algo se mueve! · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Laboratorio B-2</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/criatura.svg" alt="Oscuridad con tentáculos violetas y varios ojos amarillos brillantes" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 007 · ALERTA</p>
+    <h1>¡Algo se mueve!</h1>
+
+    <div class="narracion">
+      <p>Del desagüe brota una masa de tentáculos violetas que se despliega hasta el techo. Cinco ojos amarillos se abren a la vez y se clavan en ti. La cosa respira con un silbido húmedo.</p>
+      <p>Tienes un extintor de CO₂ a un metro. La rejilla de ventilación está a tres. No hay tiempo para pensar: <strong>decide antes de que acabe la cuenta atrás</strong>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¡Decide rápido!</h2>
+      <div class="cuenta-atras"><span id="cuenta">10</span><small>segundos</small></div>
+      <div class="botonera">
+        <button type="button" class="boton" onclick="irA('datos.html')">Disparar el extintor</button>
+        <button type="button" class="boton" onclick="irA('ventilacion.html')">Saltar a la ventilación</button>
+        <button type="button" class="boton peligro" onclick="irA('final_devorado.html')">Quedarte quieto</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>iniciarCuentaAtras(10, 'final_devorado.html');</script>
+</body>
+
+</html>

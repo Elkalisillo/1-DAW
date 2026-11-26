@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paseo espacial · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Exterior de la estación</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/exterior.svg" alt="Astronauta flotando junto a la estructura de la estación con una antena parabólica y un planeta azul debajo" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 020 · Día 412</p>
+    <h1>Paseo espacial</h1>
+
+    <div class="narracion">
+      <p>La compuerta se abre y el universo entero te cae encima. El planeta azul ocupa la mitad del cielo y la estación, vista desde fuera, parece un juguete frágil. Solo oyes tu respiración.</p>
+      <p>Te desplazas por la estructura enganchando y desenganchando el cable de seguridad hasta llegar a la antena. Un micrometeorito ha cortado un cable, pero la reparación es sencilla. Ahora toca decidir hacia dónde apuntarla.</p>
+      <p>Desde aquí ves un cable suelto que flota a unos metros, fuera de tu alcance... a no ser que sueltes el anclaje.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Hacia dónde apuntas?</h2>
+      <div class="botonera">
+        <button type="button" class="boton " onclick="irA('final_rescate.html')">Apuntar la antena hacia la Tierra</button>
+        <button type="button" class="boton secundario" onclick="irA('final_contacto.html')">Apuntar hacia la constelación de Orión</button>
+        <button type="button" class="boton peligro" onclick="irA('final_vacio.html')">Soltar el anclaje para coger el cable</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

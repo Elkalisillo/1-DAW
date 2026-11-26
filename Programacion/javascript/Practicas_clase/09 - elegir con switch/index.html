@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Elige tu tortilla</title>
+    <script>
+        function elegirTortilla() {
+            let tortilla = document.getElementById("tortilla").value;
+            let mensaje = "";
+            let imagen = "";
+
+            switch (tortilla) {
+                case "Patatas":
+                    mensaje = "La tortilla de patatas es la más clásica. ¡Buena elección!";
+                    imagen = "imagenes/patatas.svg";
+                    break;
+                case "Cebolla":
+                    mensaje = "La tortilla de cebolla queda muy jugosa. ¡Qué rica!";
+                    imagen = "imagenes/cebolla.svg";
+                    break;
+                case "Pimiento":
+                    mensaje = "La tortilla de pimiento es diferente y muy sabrosa.";
+                    imagen = "imagenes/pimiento.svg";
+                    break;
+                default:
+                    mensaje = "No conozco la tortilla de " + tortilla + ".";
+                    imagen = "imagenes/desconocida.svg";
+            }
+
+            document.getElementById("resultado").innerHTML = "<p>" + mensaje + "</p><img src='" + imagen + "' width='150'>";
+        }
+    </script>
+</head>
+<body>
+    <h1>Elige tu tortilla favorita</h1>
+    <p>Escribe Patatas, Cebolla o Pimiento:</p>
+    <p><input type="text" id="tortilla"> <button onclick="elegirTortilla()">Elegir</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

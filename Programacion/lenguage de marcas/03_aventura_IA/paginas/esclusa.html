@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La esclusa · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Esclusa C</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/esclusa.svg" alt="Compuerta circular con remaches, rodeada de franjas de advertencia y una ventanilla al espacio" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 019 · Día 412</p>
+    <h1>La esclusa</h1>
+
+    <div class="narracion">
+      <p>Te pones el traje espacial en la esclusa C. Por la ventanilla redonda de la compuerta ves las estrellas y el borde azul del planeta. Al otro lado no hay aire. Ni sonido. Ni segundas oportunidades.</p>
+      <p>El panel te pide que introduzcas la secuencia de salida en el orden correcto. Recuerdas el curso de seguridad: <em>primero te proteges, luego vacías la cámara y solo al final abres</em>. Si te equivocas una vez, el sistema te dará otra oportunidad. Dos fallos... y la compuerta se abrirá sola.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Prueba: secuencia de salida</h2>
+      <form class="secuencia" onsubmit="comprobarSecuencia(['casco', 'presion', 'abrir'], 'exterior.html', 'final_vacio.html'); return false;">
+        <label>Paso 1
+          <select id="paso1">
+            <option value="">— Elige —</option>
+            <option value="abrir">Abrir la compuerta exterior</option>
+            <option value="casco">Sellar el casco y comprobar el oxígeno</option>
+            <option value="presion">Despresurizar la cámara</option>
+          </select>
+        </label>
+        <label>Paso 2
+          <select id="paso2">
+            <option value="">— Elige —</option>
+            <option value="presion">Despresurizar la cámara</option>
+            <option value="abrir">Abrir la compuerta exterior</option>
+            <option value="casco">Sellar el casco y comprobar el oxígeno</option>
+          </select>
+        </label>
+        <label>Paso 3
+          <select id="paso3">
+            <option value="">— Elige —</option>
+            <option value="casco">Sellar el casco y comprobar el oxígeno</option>
+            <option value="abrir">Abrir la compuerta exterior</option>
+            <option value="presion">Despresurizar la cámara</option>
+          </select>
+        </label>
+        <button type="submit" class="boton">Iniciar secuencia</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

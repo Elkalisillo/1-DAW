@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de habilidad en videojuegos</title>
+    <script>
+        // Variables globales
+        let sumaTotal = 0;
+        let numeroPuntuaciones = 0;
+        let variableFilas = "";
+        let sumaPonderada = 0;
+        let sumaPesos = 0;
+
+        // Devuelve la imagen del juego (con switch)
+        function imagenJuego(nombre) {
+            let imagen = "";
+            switch (nombre.toLowerCase()) {
+                case "minecraft":
+                    imagen = "imagenes/minecraft.svg";
+                    break;
+                case "fortnite":
+                    imagen = "imagenes/fortnite.svg";
+                    break;
+                case "fifa":
+                    imagen = "imagenes/fifa.svg";
+                    break;
+                case "mario":
+                    imagen = "imagenes/mario.svg";
+                    break;
+                case "tetris":
+                    imagen = "imagenes/tetris.svg";
+                    break;
+                default:
+                    imagen = "imagenes/generico.svg";
+            }
+            return imagen;
+        }
+
+        // Pinta la tabla con las filas y la fila de resumen
+        function mostrarTabla() {
+            if (numeroPuntuaciones == 0) {
+                document.getElementById("contenedor").innerHTML = "";
+                return;
+            }
+
+            let media = sumaTotal / numeroPuntuaciones;
+            let mediaPonderada = sumaPonderada / sumaPesos;
+
+            let nivel = "";
+            let imagenNivel = "";
+            if (media < 50) {
+                nivel = "Nivel bajo";
+                imagenNivel = "imagenes/bajo.svg";
+            } else if (media < 80) {
+                nivel = "Nivel medio";
+                imagenNivel = "imagenes/medio.svg";
+            } else {
+                nivel = "Nivel alto";
+                imagenNivel = "imagenes/alto.svg";
+            }
+
+            let variableResumen = "<tr><td><img src='" + imagenNivel + "' width='60'></td>" +
+                "<td>" + nivel + "</td>" +
+                "<td>Media: " + media.toFixed(2) + "</td>" +
+                "<td>Ponderada: " + mediaPonderada.toFixed(2) + "</td></tr>";
+
+            let cabecera = "<tr><th>Imagen</th><th>Juego</th><th>Puntuación</th><th>Peso</th></tr>";
+
+            let variableTabla = "<table border='1'>" + cabecera + variableFilas + variableResumen + "</table>";
+            document.getElementById("contenedor").innerHTML = variableTabla;
+        }
+
+        function agregarPuntuacion() {
+            let nombre = document.getElementById("juego").value.trim();
+            let puntuacion = parseFloat(document.getElementById("puntuacion").value);
+            let textoPeso = document.getElementById("peso").value;
+            let peso = 1;
+
+            if (nombre == "") {
+                alert("Escribe el nombre del juego");
+                return;
+            }
+
+            // Validación de la puntuación
+            if (isNaN(puntuacion) || puntuacion < 0 || puntuacion > 100) {
+                alert("La puntuación tiene que estar entre 0 y 100");
+                return;
+            }
+
+            // Si no se escribe peso, vale 1
+            if (textoPeso != "") {
+                peso = parseFloat(textoPeso);
+            }
+
+            // Detectar juegos repetidos
+            if (variableFilas.toLowerCase().indexOf("<td>" + nombre.toLowerCase() + "</td>") != -1) {
+                alert("Ese juego ya está en la tabla");
+                return;
+            }
+
+            sumaTotal = sumaTotal + puntuacion;
+            numeroPuntuaciones = numeroPuntuaciones + 1;
+            sumaPonderada = sumaPonderada + puntuacion * peso;
+            sumaPesos = sumaPesos + peso;
+
+            variableFilas = variableFilas + "<tr><td><img src='" + imagenJuego(nombre) + "' width='60'></td>" +
+                "<td>" + nombre + "</td><td>" + puntuacion + "</td><td>" + peso + "</td></tr>";
+
+            mostrarTabla();
+        }
+
+        function eliminarUltima() {
+            if (numeroPuntuaciones == 0) {
+                alert("No hay puntuaciones para eliminar");
+                return;
+            }
+
+            // Cogemos la última fila del texto
+            let inicioFila = variableFilas.lastIndexOf("<tr>");
+            let fila = variableFilas.substring(inicioFila);
+
+            // La última celda es el peso y la anterior la puntuación
+            let inicioPeso = fila.lastIndexOf("<td>");
+            let peso = parseFloat(fila.substring(inicioPeso + 4, fila.lastIndexOf("</td>")));
+            let inicioPuntuacion = fila.lastIndexOf("<td>", inicioPeso - 1);
+            let puntuacion = parseFloat(fila.substring(inicioPuntuacion + 4, inicioPeso - 5));
+
+            sumaTotal = sumaTotal - puntuacion;
+            numeroPuntuaciones = numeroPuntuaciones - 1;
+            sumaPonderada = sumaPonderada - puntuacion * peso;
+            sumaPesos = sumaPesos - peso;
+
+            // Quitamos la fila
+            variableFilas = variableFilas.substring(0, inicioFila);
+
+            mostrarTabla();
+        }
+
+        function reiniciar() {
+            sumaTotal = 0;
+            numeroPuntuaciones = 0;
+            variableFilas = "";
+            sumaPonderada = 0;
+            sumaPesos = 0;
+            document.getElementById("contenedor").innerHTML = "";
+            document.getElementById("juego").value = "";
+            document.getElementById("puntuacion").value = "";
+            document.getElementById("peso").value = "";
+        }
+    </script>
+</head>
+<body>
+    <h1>Calculadora de habilidad en videojuegos</h1>
+    <p>Juegos con imagen: Minecraft, Fortnite, FIFA, Mario y Tetris.</p>
+
+    <table>
+        <tr><td>Nombre del juego:</td><td><input type="text" id="juego"></td></tr>
+        <tr><td>Puntuación (0 a 100):</td><td><input type="text" id="puntuacion"></td></tr>
+        <tr><td>Peso (opcional):</td><td><input type="text" id="peso"></td></tr>
+    </table>
+
+    <p>
+        <button onclick="agregarPuntuacion()">Agregar puntuación</button>
+        <button onclick="eliminarUltima()">Eliminar última puntuación</button>
+        <button onclick="reiniciar()">Reiniciar tabla</button>
+    </p>
+
+    <div id="contenedor"></div>
+</body>
+</html>

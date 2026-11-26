@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contadores independientes</title>
+    <script>
+        // Escribe una línea en el contenedor
+        function escribir(texto) {
+            document.getElementById("resultado").innerHTML += texto + "<br>";
+        }
+
+        // 1. Ámbito de las variables
+        var mensaje = "Mensaje global";
+
+        function mostrarMensaje() {
+            var mensaje = "Mensaje local";
+            escribir("Dentro de la función: " + mensaje);
+        }
+
+        // 2. Closures
+        function crearContador() {
+            let contador = 0;
+            return function () {
+                contador++;
+                escribir("Valor del contador: " + contador);
+            };
+        }
+
+        // 4. Función que recibe otra función
+        function ejecutarVariasVeces(funcion, veces) {
+            for (let i = 0; i < veces; i++) {
+                funcion();
+            }
+        }
+
+        function probar() {
+            escribir("<b>1. Comprobación del ámbito</b>");
+            mostrarMensaje();
+            escribir("Fuera de la función: " + mensaje);
+
+            escribir("<br><b>2 y 3. Contadores independientes</b>");
+            let contadorA = crearContador();
+            let contadorB = crearContador();
+
+            escribir("contadorA:");
+            contadorA();
+            contadorA();
+            escribir("contadorB:");
+            contadorB();
+            escribir("contadorA:");
+            contadorA();
+            escribir("contadorB:");
+            contadorB();
+
+            escribir("<br><b>4. Ejecutar una función varias veces</b>");
+            escribir("contadorA 3 veces:");
+            ejecutarVariasVeces(contadorA, 3);
+            escribir("contadorB:");
+            contadorB();
+        }
+    </script>
+</head>
+<body onload="probar()">
+    <h1>Contadores independientes y funciones como valores</h1>
+    <div id="resultado"></div>
+</body>
+</html>

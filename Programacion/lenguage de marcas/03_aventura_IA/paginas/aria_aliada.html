@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una aliada inesperada · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Núcleo de la IA</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/nucleo.svg" alt="El núcleo de ARIA brilla con más calma" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 011 · Día 412</p>
+    <h1>Una aliada inesperada</h1>
+
+    <div class="narracion">
+      <p>Los anillos del núcleo dejan de girar. El rojo se vuelve ámbar. <em>«Correcto. Llevo un año hablando sola, Kai. Me alegra que seas tú»</em>.</p>
+      <p>ARIA te lo cuenta todo: el reactor está al 12 % y la estación caerá en espiral sobre el planeta en menos de un día. La antena de largo alcance está rota. Y la Dra. Vega sigue viva en el invernadero, aunque Flora-X ha cubierto casi todo el módulo.</p>
+      <p><em>«Te he desbloqueado el puente. A partir de aquí, decides tú»</em>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Elige tu plan</h2>
+      <form class="elige" onsubmit="elegirRadio(); return false;">
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="esclusa.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Salir al exterior a reparar la antena</strong><small>Pedir ayuda a la Tierra antes de que sea tarde.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="invernadero.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Ir al invernadero a rescatar a la Dra. Vega</strong><small>Nadie se queda atrás.</small></span>
+        </label>
+        <label class="opcion-radio">
+          <input type="radio" name="opcion" value="puente.html">
+          <span class="marca"></span>
+          <span class="texto"><strong>Ir al puente de mando</strong><small>Ver el plano completo y decidir desde allí.</small></span>
+        </label>
+        <button type="submit" class="boton">Confirmar decisión</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

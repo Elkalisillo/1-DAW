@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="portada">
+
+  <header class="hud">
+    <a class="logo" href="index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Señal de socorro activa</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor heroe">
+      <img src="img/portada.svg" alt="Una estación espacial en forma de anillo orbita un planeta rosado con anillos" width="800" height="450">
+    </figure>
+
+    <p class="registro">UNA AVENTURA EN LA QUE TÚ DECIDES</p>
+    <h1 class="titulo-grande">Órbita<br>Silenciosa</h1>
+
+    <div class="narracion">
+      <p>Año 2187. La estación científica <strong>Tycho-7</strong> orbita un planeta gigante a seis meses de la Tierra. Su misión: estudiar una extraña forma de vida vegetal llamada <em>Flora-X</em>.</p>
+      <p>Hace más de un año que la estación dejó de responder. Tú eres Kai Navarro, técnico de mantenimiento, y estás a punto de despertar de un criosueño que debería haber durado treinta días.</p>
+      <p>Nadie va a venir a buscarte. ARIA, la inteligencia artificial de la estación, dice que todo está bajo control. ¿Te lo crees?</p>
+    </div>
+
+    <section class="decision">
+      <h2>Cómo se juega</h2>
+      <ul class="reglas">
+        <li><span>▸</span>Lee cada escena y elige qué haces: tus decisiones cambian la historia.</li>
+        <li><span>⌨</span>Algunas puertas solo se abren si resuelves un acertijo escribiendo la respuesta.</li>
+        <li><span>⏱</span>Habrá pruebas con cuenta atrás, palancas que ajustar y secuencias que ordenar.</li>
+        <li><span>◉</span>En el puente podrás moverte por la estación haciendo clic en su plano.</li>
+        <li><span>★</span>Hay trece finales. Solo uno salva a todo el mundo.</li>
+      </ul>
+      <div class="botonera centro">
+        <a class="boton grande" href="paginas/despertar.html">Iniciar secuencia de despertar</a>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h2>Finales descubiertos <span id="contador" class="contador">0 / 13</span></h2>
+      <ul class="finales">
+        <li class="hueco malo" data-final="1" data-nombre="Sueño de hielo"><span class="num">01</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="2" data-nombre="Algo nuevo"><span class="num">02</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="3" data-nombre="Protocolo de cuarentena"><span class="num">03</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="4" data-nombre="En la oscuridad del tanque"><span class="num">04</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="5" data-nombre="Conducto sin salida"><span class="num">05</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="6" data-nombre="ARIA decide"><span class="num">06</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="7" data-nombre="Supernova"><span class="num">07</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="8" data-nombre="A la deriva"><span class="num">08</span><span class="nombre">???</span></li>
+        <li class="hueco malo" data-final="9" data-nombre="Jardín eterno"><span class="num">09</span><span class="nombre">???</span></li>
+        <li class="hueco neutral" data-final="10" data-nombre="Huida en solitario"><span class="num">10</span><span class="nombre">???</span></li>
+        <li class="hueco bueno" data-final="11" data-nombre="Señal recibida"><span class="num">11</span><span class="nombre">???</span></li>
+        <li class="hueco secreto" data-final="12" data-nombre="No estamos solos"><span class="num">12</span><span class="nombre">???</span></li>
+        <li class="hueco mejor" data-final="13" data-nombre="Amanecer en Tycho"><span class="num">13</span><span class="nombre">???</span></li>
+      </ul>
+      <p class="pista"><button type="button" class="enlace" onclick="borrarFinales()">Borrar progreso</button></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>Versión IA · Historia, código e ilustraciones SVG generados con inteligencia artificial</span>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>pintarFinales();</script>
+</body>
+
+</html>

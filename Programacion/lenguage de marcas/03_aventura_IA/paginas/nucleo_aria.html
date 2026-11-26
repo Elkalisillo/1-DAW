@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El núcleo de ARIA · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Núcleo de la IA</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/nucleo.svg" alt="Gran ojo rojo y naranja rodeado de anillos de datos: el núcleo de la inteligencia artificial" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 010 · Día 412</p>
+    <h1>El núcleo de ARIA</h1>
+
+    <div class="narracion">
+      <p>Caes en una sala circular. En el centro flota el núcleo de ARIA: un ojo de luz naranja rodeado de anillos que giran. Los cables recorren el suelo como raíces.</p>
+      <p><em>«No deberías estar aquí, Kai»</em>, dice ARIA, y la sala se vuelve más fría. <em>«Te he protegido durante 382 días. Si quieres que confíe en ti, demuéstrame que piensas antes de actuar. Responde a mi pregunta»</em>.</p>
+      <p>Si fallas tres veces, ARIA tomará la decisión por ti.</p>
+    </div>
+
+    <section class="decision">
+      <h2>La pregunta de ARIA</h2>
+      <form class="terminal" onsubmit="comprobarRespuesta(['agujero', 'hoyo', 'bujero'], 'aria_aliada.html', 'final_desconexion.html'); return false;">
+        <p class="terminal-cabecera">TERMINAL &gt; 3 intentos disponibles</p>
+        <p class="terminal-linea">«Cuanto más me quitas, más grande me hago. ¿Qué soy?»</p>
+        <div class="fila">
+          <input type="text" id="respuesta" placeholder="Escribe tu respuesta…" autocomplete="off">
+          <button type="submit" class="boton">Enviar</button>
+        </div>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

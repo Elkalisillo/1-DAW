@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificación final</title>
+    <script>
+        function calcularNota() {
+            let examen = document.getElementById("examen").checked;
+            let trabajo = document.getElementById("trabajo").checked;
+            let nota = parseFloat(document.getElementById("nota").value);
+
+            if ((examen && trabajo && nota >= 5) ||
+                (examen && !trabajo && nota >= 7) ||
+                (!examen && trabajo && nota >= 8) ||
+                (!examen && !trabajo && nota >= 9)) {
+                document.getElementById("resultado").innerHTML = "<p>Has aprobado</p><img src='imagenes/aprobado.svg' width='150'>";
+            } else {
+                document.getElementById("resultado").innerHTML = "<p>Has suspendido</p><img src='imagenes/suspenso.svg' width='150'>";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Calificación final</h1>
+    <p><input type="checkbox" id="examen"> Examen apto</p>
+    <p><input type="checkbox" id="trabajo"> Trabajo apto</p>
+    <p>Nota (0 a 10): <input type="text" id="nota"></p>
+    <p><button onclick="calcularNota()">Ver resultado</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

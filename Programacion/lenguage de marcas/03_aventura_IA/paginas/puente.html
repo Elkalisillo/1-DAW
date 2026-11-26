@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El puente de mando · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Puente de mando</span>
+  </header>
+
+  <main class="panel">
+
+    <p class="registro">REGISTRO 005 · Día 412</p>
+    <h1>El puente de mando</h1>
+
+    <div class="narracion">
+      <p>La puerta se abre y entras en el puente de mando. Las pantallas siguen encendidas, pero los asientos están vacíos. En la holomesa central flota el plano de la estación Tycho-7.</p>
+      <p>Desde aquí puedes desbloquear las puertas de cualquier módulo. Pasa el ratón por el plano para ver cada zona y haz clic en el módulo al que quieras ir.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Mapa de la estación · haz clic en un módulo</h2>
+      <div class="mapa">
+        <img id="mapa" src="../img/esquema.svg" alt="Plano de la estación Tycho-7" width="800" height="450" usemap="#estacion">
+        <map name="estacion">
+          <area shape="circle" coords="400,75,55" href="observatorio.html" alt="Observatorio" title="Observatorio" data-hover="../img/esquema_observatorio.svg">
+          <area shape="rect" coords="60,165,230,285" href="hangar.html" alt="Hangar" title="Hangar" data-hover="../img/esquema_hangar.svg">
+          <area shape="poly" coords="600,170,720,170,760,225,720,280,600,280,560,225" href="invernadero.html" alt="Invernadero" title="Invernadero" data-hover="../img/esquema_invernadero.svg">
+          <area shape="circle" coords="400,375,55" href="reactor.html" alt="Reactor" title="Reactor" data-hover="../img/esquema_reactor.svg">
+        </map>
+      </div>
+      <p class="pista">Módulo seleccionado: <strong id="zona">ninguno</strong></p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

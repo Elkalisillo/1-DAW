@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador de palabras</title>
+    <script>
+        function analizar() {
+            let texto = document.getElementById("texto").value.trim();
+            let palabra = document.getElementById("palabra").value.trim();
+
+            if (texto == "" || palabra == "") {
+                alert("Escribe un texto y la palabra que quieres buscar");
+                return;
+            }
+
+            // Pasamos todo a minúsculas para no distinguir mayúsculas
+            let textoMin = texto.toLowerCase();
+            let palabraMin = palabra.toLowerCase();
+
+            // Contar apariciones y crear el texto resaltado
+            let veces = 0;
+            let resaltado = "";
+            let inicio = 0;
+            let posicion = textoMin.indexOf(palabraMin);
+
+            while (posicion != -1) {
+                veces++;
+                resaltado = resaltado + texto.substring(inicio, posicion) + "[" + texto.substring(posicion, posicion + palabra.length) + "]";
+                inicio = posicion + palabra.length;
+                posicion = textoMin.indexOf(palabraMin, inicio);
+            }
+            resaltado = resaltado + texto.substring(inicio);
+
+            let resultado = "Longitud total: " + texto.length + " caracteres<br>";
+            resultado += "Apariciones de \"" + palabra + "\": " + veces + "<br>";
+            resultado += "Aparece al principio: " + textoMin.startsWith(palabraMin) + "<br>";
+            resultado += "Aparece al final: " + textoMin.endsWith(palabraMin) + "<br>";
+
+            if (veces == 0) {
+                resultado += "La palabra no aparece en el texto<br>";
+            } else {
+                resultado += "Primera posición: " + textoMin.indexOf(palabraMin) + "<br>";
+                if (veces > 1) {
+                    resultado += "Última posición: " + textoMin.lastIndexOf(palabraMin) + "<br>";
+                }
+            }
+
+            resultado += "<br>Texto resaltado:<br>" + resaltado;
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+    </script>
+</head>
+<body>
+    <h1>Buscador de palabras y análisis de texto</h1>
+    <p>Texto:</p>
+    <textarea id="texto" rows="5" cols="60"></textarea>
+    <p>Palabra a buscar: <input type="text" id="palabra"></p>
+    <p><button onclick="analizar()">Analizar texto</button></p>
+    <div id="resultado"></div>
+</body>
+</html>

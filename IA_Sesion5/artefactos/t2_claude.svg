@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+<rect width="1080" height="1080" fill="#F4EBDD"/>
+<!-- ventana -->
+<rect x="70" y="90" width="300" height="560" rx="14" fill="#FBF7F0" stroke="#A8C3A0" stroke-width="14"/>
+<line x1="220" y1="90" x2="220" y2="650" stroke="#A8C3A0" stroke-width="10"/>
+<line x1="70" y1="370" x2="370" y2="370" stroke="#A8C3A0" stroke-width="10"/>
+<!-- haz de luz -->
+<polygon points="370,120 370,650 1080,900 1080,420" fill="#FFF8EA" opacity="0.8"/>
+<!-- mesa -->
+<rect x="0" y="760" width="1080" height="320" fill="#E2C9A6"/>
+<rect x="0" y="750" width="1080" height="22" fill="#D4B48A"/>
+<!-- sombras alargadas -->
+<ellipse cx="560" cy="800" rx="300" ry="26" fill="#C9AE88" opacity="0.7"/>
+<!-- tallos -->
+<g stroke="#4F7A3A" stroke-width="12" fill="none" stroke-linecap="round">
+<path d="M370 600 C360 500 300 420 250 360"/>
+<path d="M380 600 C400 480 420 380 470 290"/>
+<path d="M390 600 C440 520 520 470 580 440"/>
+<path d="M375 600 C340 540 260 520 200 500"/>
+</g>
+<!-- hojas monstera -->
+<g fill="#4F7A3A">
+<path d="M250 360 C160 330 130 230 190 170 C260 110 350 170 340 260 C335 320 300 360 250 360 Z"/>
+<path d="M470 290 C430 200 470 110 560 100 C650 95 680 200 620 260 C580 300 520 310 470 290 Z"/>
+<path d="M580 440 C600 360 690 320 760 360 C820 400 800 490 720 500 C660 505 600 480 580 440 Z"/>
+<path d="M200 500 C130 510 80 450 110 390 C140 340 220 350 240 410 C250 450 235 490 200 500 Z"/>
+</g>
+<g stroke="#F4EBDD" stroke-width="9" stroke-linecap="round">
+<path d="M240 330 L190 300 M280 290 L250 230 M300 250 L310 190"/>
+<path d="M520 250 L480 200 M560 230 L560 150 M600 220 L640 170"/>
+<path d="M640 430 L640 380 M690 440 L730 390 M720 470 L780 450"/>
+<path d="M180 470 L130 450 M200 440 L170 390"/>
+</g>
+<!-- maceta -->
+<path d="M290 590 L470 590 L445 770 L315 770 Z" fill="#C8653B"/>
+<rect x="278" y="575" width="204" height="40" rx="10" fill="#B4552F"/>
+<!-- regadera -->
+<g fill="#A8C3A0">
+<rect x="620" y="680" width="130" height="90" rx="18"/>
+<path d="M750 700 L850 640 L862 656 L760 730 Z"/>
+<path d="M640 680 C640 620 730 620 730 680" fill="none" stroke="#A8C3A0" stroke-width="14"/>
+</g>
+</svg>

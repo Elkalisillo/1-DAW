@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de mosaicos</title>
+    <script>
+        function generar() {
+            let numero = parseInt(document.getElementById("numero").value);
+            let anchoContenedor = document.getElementById("anchoContenedor").value;
+            let tamano = document.getElementById("tamano").value;
+            let imagen = "";
+
+            if (isNaN(numero) || numero <= 0) {
+                alert("Escribe un número de imágenes mayor que 0");
+                return;
+            }
+
+            if (document.getElementById("img1").checked) {
+                imagen = "imagenes/estrella.svg";
+            } else if (document.getElementById("img2").checked) {
+                imagen = "imagenes/corazon.svg";
+            } else if (document.getElementById("img3").checked) {
+                imagen = "imagenes/carita.svg";
+            } else {
+                alert("Elige una imagen");
+                return;
+            }
+
+            let html = "";
+            for (let i = 0; i < numero; i++) {
+                html = html + "<img src='" + imagen + "' width='" + tamano + "'>";
+            }
+
+            let contenedor = document.getElementById("contenedor");
+            contenedor.innerHTML = "";
+            contenedor.style.width = anchoContenedor + "px";
+            contenedor.innerHTML = html;
+        }
+    </script>
+</head>
+<body>
+    <h1>Generador de mosaicos</h1>
+    <p>Número de imágenes: <input type="number" id="numero"></p>
+    <p>
+        <input type="radio" name="imagen" id="img1" checked> Estrella
+        <input type="radio" name="imagen" id="img2"> Corazón
+        <input type="radio" name="imagen" id="img3"> Carita
+    </p>
+    <p>Ancho del contenedor (px): <input type="text" id="anchoContenedor" value="400"></p>
+    <p>Tamaño de las imágenes (px): <input type="text" id="tamano" value="60"></p>
+    <p><button onclick="generar()">Generar imágenes</button></p>
+    <div id="contenedor" style="border: 1px solid black;"></div>
+</body>
+</html>

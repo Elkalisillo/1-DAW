@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El despertar · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Módulo de criogenia</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/criogenia.svg" alt="Sala con cinco cápsulas de criosueño; la del centro está abierta y sale niebla" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 001 · Día 412</p>
+    <h1>El despertar</h1>
+
+    <div class="narracion">
+      <p>El hielo cruje como cristal pisado. La tapa de la cápsula 7 se abre con un siseo y una niebla helada se derrama por el suelo. Tus pulmones arden con la primera bocanada de aire de verdad en... ¿cuánto tiempo?</p>
+      <p>Una luz roja de emergencia barre la sala cada pocos segundos. Las otras once cápsulas están abiertas y vacías. En el panel de la tuya parpadea un mensaje: <em>«Tripulante Kai Navarro. Despertar programado: día 30. Despertar real: día 412»</em>.</p>
+      <p>Por los altavoces llega una voz suave, demasiado tranquila: <em>«Buenos días, Kai. Soy ARIA. Todo está bajo control. Te recomiendo volver a dormir»</em>. La puerta que da al resto de la estación está entreabierta.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Qué haces?</h2>
+      <nav class="opciones">
+      <a class="opcion" href="enfermeria.html">
+        <span class="icono">✚</span>
+        <span class="texto"><strong>Ir a la enfermería</strong><small>Te tiemblan las manos y la cabeza te da vueltas.</small></span>
+      </a>
+      <a class="opcion" href="corredor.html">
+        <span class="icono">➜</span>
+        <span class="texto"><strong>Salir al corredor principal</strong><small>Necesitas saber qué ha pasado con la tripulación.</small></span>
+      </a>
+      <a class="opcion" href="final_criosueno.html">
+        <span class="icono">❄</span>
+        <span class="texto"><strong>Hacer caso a ARIA y volver a dormir</strong><small>Al fin y al cabo, dice que todo está bajo control...</small></span>
+      </a>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

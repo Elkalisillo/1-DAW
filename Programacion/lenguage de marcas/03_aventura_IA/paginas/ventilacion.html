@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los conductos · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Red de ventilación</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/ventilacion.svg" alt="Conducto de ventilación metálico con un gran ventilador al fondo iluminado en naranja" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 009 · Día 412</p>
+    <h1>Los conductos</h1>
+
+    <div class="narracion">
+      <p>Avanzas a gatas por un conducto tan estrecho que tus hombros rozan el metal. El aire huele a polvo quemado y el ventilador del fondo gira despacio, como si respirara.</p>
+      <p>Llegas a un cruce. Por la izquierda llega calor y un zumbido eléctrico muy grave. Por la derecha, aire frío... y un ruido como de uñas arañando metal. Bajo tus rodillas hay una trampilla con una etiqueta medio borrada: <em>«HANG...»</em>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>¿Por dónde sigues?</h2>
+      <div class="botonera">
+        <button type="button" class="boton " onclick="irA('nucleo_aria.html')">← Izquierda: el zumbido</button>
+        <button type="button" class="boton " onclick="irA('final_atrapado.html')">Derecha: el aire frío →</button>
+        <button type="button" class="boton secundario" onclick="irA('hangar.html')">↓ Abrir la trampilla</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

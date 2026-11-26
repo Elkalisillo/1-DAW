@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polideportivo Municipal - Solicitud de información</title>
+</head>
+
+<body>
+
+  <h1>Polideportivo Municipal</h1>
+  <p>
+    Rellena el formulario para pedir información sobre nuestras actividades
+    deportivas. Te responderemos lo antes posible.
+  </p>
+
+  <!-- FORMULARIO PRINCIPAL (POST) -->
+  <h2>Formulario de solicitud (POST)</h2>
+
+  <form action="procesar.php" method="post" enctype="multipart/form-data">
+
+    <p>
+      Nombre:<br>
+      <input type="text" name="nombre" maxlength="40" required>
+    </p>
+
+    <p>
+      Correo electrónico:<br>
+      <input type="email" name="correo">
+    </p>
+
+    <p>
+      Contraseña:<br>
+      <input type="password" name="clave">
+    </p>
+
+    <p>
+      Actividades que te interesan:<br>
+      <input type="checkbox" name="intereses" value="natacion"> Natación<br>
+      <input type="checkbox" name="intereses" value="futbol"> Fútbol<br>
+      <input type="checkbox" name="intereses" value="padel"> Pádel<br>
+      <input type="checkbox" name="intereses" value="yoga"> Yoga
+    </p>
+
+    <p>
+      Horario preferido:<br>
+      <input type="radio" name="horario" value="manana"> Mañana<br>
+      <input type="radio" name="horario" value="tarde"> Tarde<br>
+      <input type="radio" name="horario" value="noche"> Noche
+    </p>
+
+    <p>
+      Motivo de la solicitud:<br>
+      <textarea name="motivo" rows="5" cols="40"></textarea>
+    </p>
+
+    <p>
+      Adjuntar documento o imagen:<br>
+      <input type="file" name="archivo" accept=".pdf,.jpg,.png">
+    </p>
+
+    <input type="hidden" name="tipo_solicitud" value="informacion-actividades">
+
+    <p>
+      <input type="submit" value="Enviar solicitud">
+      <input type="reset" value="Borrar datos">
+      <input type="button" value="Ver horarios del polideportivo">
+    </p>
+
+  </form>
+
+  <hr>
+
+  <!-- FORMULARIO DE CONSULTA (GET) -->
+  <h2>Formulario de consulta rápida (GET)</h2>
+
+  <form action="procesar.php" method="get">
+
+    <p>
+      Nombre:<br>
+      <input type="text" name="nombre_consulta">
+    </p>
+
+    <p>
+      Correo electrónico:<br>
+      <input type="email" name="correo_consulta">
+    </p>
+
+    <p>
+      Asunto:<br>
+      <input type="text" name="asunto">
+    </p>
+
+    <p>
+      <input type="submit" value="Enviar consulta">
+    </p>
+
+  </form>
+
+</body>
+
+</html>

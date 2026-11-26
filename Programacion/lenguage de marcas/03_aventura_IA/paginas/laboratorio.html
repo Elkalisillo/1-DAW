@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El laboratorio de biología · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Laboratorio B-2</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/laboratorio.svg" alt="Laboratorio con tres tanques de líquido verde; el del centro está roto y vacío" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 006 · Día 412</p>
+    <h1>El laboratorio de biología</h1>
+
+    <div class="narracion">
+      <p>Huele a ozono y a algo dulce, como fruta podrida. Tres tanques de cultivo dominan la sala. Dos siguen llenos de un líquido verde en el que flota una sombra. El del centro está reventado desde dentro.</p>
+      <p>Un charco brillante cruza el suelo hasta un desagüe. En el terminal de la pared parpadea el diario del laboratorio, con un archivo marcado como <em>«CONFIDENCIAL – ARIA»</em>.</p>
+      <p>Entonces oyes un chapoteo a tu espalda.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Elige una acción en el menú</h2>
+      <form class="elige fila" onsubmit="elegirLista(); return false;">
+        <select id="lista">
+          <option value="">— Elige una acción —</option>
+          <option value="criatura.html">Acercarte al tanque roto para examinarlo</option>
+          <option value="datos.html">Descargar el diario del laboratorio</option>
+          <option value="corredor.html">Salir corriendo al corredor</option>
+        </select>
+        <button type="submit" class="boton">Ejecutar</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

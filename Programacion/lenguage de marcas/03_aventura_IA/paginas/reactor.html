@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El reactor · Órbita Silenciosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body class="escena">
+
+  <header class="hud">
+    <a class="logo" href="../index.html">ÓRBITA<span>SILENCIOSA</span></a>
+    <span class="ubicacion"><span class="punto"></span>Sala del reactor</span>
+  </header>
+
+  <main class="panel">
+    <figure class="visor">
+      <img src="../img/reactor.svg" alt="Columna de energía naranja rodeada de anillos de contención azules" width="800" height="450">
+    </figure>
+
+    <p class="registro">REGISTRO 013 · Día 412</p>
+    <h1>El reactor</h1>
+
+    <div class="narracion">
+      <p>El calor te golpea al abrir la puerta. La columna del reactor late con una luz naranja inestable y los anillos de contención chirrían. Las agujas de los indicadores están en rojo.</p>
+      <p>En el panel de control hay una placa atornillada: <em>«Refrigerante: el rango seguro está entre siete y ocho décimas de la capacidad máxima. Por debajo, el núcleo se apaga. Por encima de nueve décimas... no lo intentes»</em>.</p>
+      <p>Ajusta la palanca de refrigerante y pulsa <strong>Estabilizar</strong>.</p>
+    </div>
+
+    <section class="decision">
+      <h2>Prueba: estabiliza el reactor</h2>
+      <form class="reactor" onsubmit="comprobarReactor(70, 80, 'lanzadera.html', 'final_explosion.html'); return false;">
+        <div class="lectura"><span id="valor">40</span><small>% refrigerante</small></div>
+        <div class="barra"><div id="nivel"></div><span class="zona"></span></div>
+        <input type="range" id="refrigerante" min="0" max="100" value="40" oninput="actualizarReactor(this.value)">
+        <button type="submit" class="boton">Estabilizar</button>
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <a href="../index.html">↺ Volver a empezar</a>
+    <span>Estación Tycho-7 · Versión IA</span>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</body>
+
+</html>

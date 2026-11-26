@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia CodeLab - Inscripción en cursos</title>
+</head>
+
+<body>
+
+  <h1>Academia CodeLab</h1>
+  <p>Formulario de inscripción en nuestros cursos de informática.</p>
+
+  <form action="registro.php" method="post" enctype="multipart/form-data">
+
+    <!-- GRUPO 1: DATOS PERSONALES -->
+    <fieldset>
+      <legend>Datos personales</legend>
+
+      <p>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre">
+      </p>
+
+      <p>
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos" name="apellidos">
+      </p>
+
+      <p>
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo">
+      </p>
+
+      <p>
+        <label for="provincia">Provincia:</label>
+        <select id="provincia" name="provincia">
+          <option value="sevilla">Sevilla</option>
+          <option value="cadiz">Cádiz</option>
+          <option value="huelva">Huelva</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="malaga">Málaga</option>
+        </select>
+      </p>
+    </fieldset>
+
+    <!-- GRUPO 2: PREFERENCIAS DE FORMACIÓN -->
+    <fieldset>
+      <legend>Preferencias de formación</legend>
+
+      <p>
+        <label for="cursos">Cursos que te interesan (puedes elegir varios con Ctrl):</label><br>
+        <select id="cursos" name="cursos[]" multiple size="8">
+          <optgroup label="Programación">
+            <option value="python">Python desde cero</option>
+            <option value="java">Java básico</option>
+            <option value="javascript">JavaScript</option>
+          </optgroup>
+          <optgroup label="Diseño web">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </optgroup>
+          <optgroup label="Sistemas">
+            <option value="linux">Linux</option>
+            <option value="redes">Redes</option>
+          </optgroup>
+        </select>
+      </p>
+
+      <p>
+        <label for="modalidad">Modalidad:</label>
+        <select id="modalidad" name="modalidad">
+          <option value="presencial">Presencial</option>
+          <option value="online">Online</option>
+          <option value="mixta">Mixta</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="comentarios">Comentarios u observaciones:</label><br>
+        <textarea id="comentarios" name="comentarios" rows="5" cols="40"></textarea>
+      </p>
+    </fieldset>
+
+    <!-- GRUPO 3: DOCUMENTACIÓN -->
+    <fieldset>
+      <legend>Documentación</legend>
+
+      <p>
+        <label for="documento">Adjunta tu DNI escaneado (PDF o imagen):</label>
+        <input type="file" id="documento" name="documento" accept=".pdf,.jpg,.png">
+      </p>
+    </fieldset>
+
+    <p>
+      <input type="image" src="imagenes/enviar.png" alt="Enviar inscripción" name="enviar">
+    </p>
+
+  </form>
+
+</body>
+
+</html>
