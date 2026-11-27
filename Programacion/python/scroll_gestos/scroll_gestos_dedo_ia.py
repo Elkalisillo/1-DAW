@@ -42,6 +42,8 @@ import joblib
 import mediapipe as mp
 import numpy as np
 import pyautogui
+
+import rapido_mac  # ratón sin pausas y cámara sin cola de fotogramas (evita el lag)
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 from sklearn.model_selection import cross_val_score
@@ -364,7 +366,7 @@ class ScrollDedo:
 
 # ---------------- Cámara y dibujo ----------------
 def abrir_camara():
-    cam = cv2.VideoCapture(0)
+    cam = rapido_mac.CamaraRapida(0)
     if not cam.isOpened():
         print("No se pudo abrir la cámara. Revisa el permiso de Cámara para tu Terminal.")
         return None
@@ -538,9 +540,9 @@ def main():
             correccion = []
 
         if info["scroll"]:
-            pyautogui.scroll(-info["scroll"] if invertido else info["scroll"])
+            rapido_mac.scroll(-info["scroll"] if invertido else info["scroll"])
         if info["click"]:
-            pyautogui.click()
+            rapido_mac.clic()
             aviso, aviso_t = "CLIC", ahora
 
         # --- Dibujo ---

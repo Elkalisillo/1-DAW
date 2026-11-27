@@ -35,6 +35,8 @@ import certifi
 import cv2
 import mediapipe as mp
 import pyautogui
+
+import rapido_mac  # ratón sin pausas y cámara sin cola de fotogramas (evita el lag)
 from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 
@@ -282,7 +284,7 @@ def main():
         min_hand_detection_confidence=0.6,
         min_tracking_confidence=0.5,
     ))
-    cam = cv2.VideoCapture(0)
+    cam = rapido_mac.CamaraRapida(0)
     if not cam.isOpened():
         print("No se pudo abrir la cámara. Revisa el permiso de Cámara para tu Terminal.")
         return
@@ -306,9 +308,9 @@ def main():
 
         info = g.procesar(manos, mundos, ahora, w / h)
         if info["scroll"]:
-            pyautogui.scroll(-info["scroll"] if invertido else info["scroll"])
+            rapido_mac.scroll(-info["scroll"] if invertido else info["scroll"])
         if info["click"]:
-            pyautogui.click()
+            rapido_mac.clic()
             aviso, aviso_t = "CLIC", ahora
 
         # --- Dibujo ---
